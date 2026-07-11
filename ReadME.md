@@ -2,22 +2,22 @@
 
 <div align="center">
 
-[![Hackathon](https://img.shields.io/badge/Hackathon-MSME%20Idea%20Hackathon%206.0-1C2541?style=for-the-badge&labelColor=34D399&logo=github)](https://example.com)
-[![Theme](https://img.shields.io/badge/Theme-Industry%204.0%20%26%205.0-34D399?style=for-the-badge&labelColor=1C2541)](https://example.com)
-[![Status](https://img.shields.io/badge/Status-R%26D-orange?style=for-the-badge&labelColor=0B132B)](https://example.com)
-[![Interactive Blueprint](https://img.shields.io/badge/Interactive-Architecture%20Blueprint-34D399?style=for-the-badge&logo=html5&logoColor=white)](./index.html)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Hackathon](https://img.shields.io/badge/Hackathon-MSME%20Idea%20Hackathon%206.0-BEC2C6?style=for-the-badge&labelColor=2F343F&logo=github)](https://example.com)
+[![Theme](https://img.shields.io/badge/Theme-Industry%204.0%20%26%205.0-BEC2C6?style=for-the-badge&labelColor=2F343F)](https://example.com)
+[![Status](https://img.shields.io/badge/Status-R%26D-BEC2C6?style=for-the-badge&labelColor=2F343F)](https://example.com)
+[![Interactive Blueprint](https://img.shields.io/badge/Interactive-Architecture%20Blueprint-BEC2C6?style=for-the-badge&logo=html5&logoColor=white&labelColor=2F343F)](./index.html)
+[![License](https://img.shields.io/badge/License-MIT-BEC2C6?style=for-the-badge&labelColor=2F343F)](https://opensource.org/licenses/MIT)
 
 ### 🛠️ Technology Stack & Core Ecosystem
 
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Next.js 15](https://img.shields.io/badge/Next.js%2015-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3A?style=for-the-badge&logo=chainlink&logoColor=white)](https://github.com/langchain-ai/langgraph)
-[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://postgresql.org)
-[![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://espressif.com)
-[![ROS2](https://img.shields.io/badge/ROS2-22313F?style=for-the-badge&logo=ros&logoColor=white)](https://ros.org)
+[![Python](https://img.shields.io/badge/Python-BEC2C6?style=for-the-badge&logo=python&logoColor=white&labelColor=2F343F)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-BEC2C6?style=for-the-badge&logo=fastapi&logoColor=white&labelColor=2F343F)](https://fastapi.tiangolo.com)
+[![Next.js 15](https://img.shields.io/badge/Next.js%2015-BEC2C6?style=for-the-badge&logo=nextdotjs&logoColor=white&labelColor=2F343F)](https://nextjs.org)
+[![LangGraph](https://img.shields.io/badge/LangGraph-BEC2C6?style=for-the-badge&logo=chainlink&logoColor=white&labelColor=2F343F)](https://github.com/langchain-ai/langgraph)
+[![Supabase](https://img.shields.io/badge/Supabase-BEC2C6?style=for-the-badge&logo=supabase&logoColor=white&labelColor=2F343F)](https://supabase.com)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-BEC2C6?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=2F343F)](https://postgresql.org)
+[![ESP32](https://img.shields.io/badge/ESP32-BEC2C6?style=for-the-badge&logo=espressif&logoColor=white&labelColor=2F343F)](https://espressif.com)
+[![ROS2](https://img.shields.io/badge/ROS2-BEC2C6?style=for-the-badge&logo=ros&logoColor=white&labelColor=2F343F)](https://ros.org)
 
 </div>
 
@@ -78,28 +78,44 @@ Addressing this problem is critical because:
 
 ## 3.1 Detailed Subsystem Modules & Operational Logic
 
-### 3.1.1 EcoVest Module (Green Credit & ESG Auditing)
+<details>
+<summary><b>🔍 Click to expand 3.1.1 EcoVest Module (Green Credit & ESG Auditing)</b></summary>
+
 *   **Operational Flow:** Ingests factory building plans, roof area, and historical electricity bills. A dedicated *Sizing Agent* runs optimization algorithms (e.g., PVWatts API or mathematical sizing models) to calculate optimal solar array capacity (kWp) and payback period. A *Subsidy Agent* pre-fills the MNRE Component-C application forms. The *ESG Auditor Agent* pulls tax ledger compliance logs and carbon metrics to score the company and signs the "Bankable ESG score card".
 *   **RAG-Enabled Underwriting:** Utilizing the `pgvector` store loaded with SIDBI guidelines and regional state tariff rates, the system builds an explainable underwriting profile. EcoVest compares the MSME's ESG score against green capital discount benchmarks, generating a signed audit packet. This packet is output in a structured XML format compatible with the RBI Account Aggregator (AA) rails for seamless bank ingestion.
 
-### 3.1.2 SupplyAgent Module (GST & Sourcing Swarm)
+</details>
+
+<details>
+<summary><b>⚙️ Click to expand 3.1.2 SupplyAgent Module (GST & Sourcing Swarm)</b></summary>
+
 *   **LangGraph Sourcing Swarm:** Integrates three specialized agents:
     - *Negotiator Agent:* Executes multi-turn game-theoretic bidding models (setting reservation prices and concession curves) with supplier API endpoints.
     - *GST Auditor Agent:* Automatically matches GSTR-2B invoices against MSME purchase ledgers using fuzzy-string alignment and transaction-level checksums to identify delays or omissions.
     - *Eco-Logistics Agent:* Uses GHG Scope 3 logistics routing to calculate estimated carbon footprints based on transport distance, payload, and fuel type.
 *   **Autonomous Escalation & Twilio Loop:** When GSTR-2B discrepancies are detected, the GST Auditor generates a pre-formatted legal notification citing invoice details and payment links. It triggers Twilio to send this notice directly to the delinquent supplier’s WhatsApp. If resolved, it writes to the Supabase ledger, updating the MSME’s cash-velocity profile.
 
-### 3.1.3 VoltSentry Module (EV Fleet Battery Diagnostics)
+</details>
+
+<details>
+<summary><b>🔋 Click to expand 3.1.3 VoltSentry Module (EV Fleet Battery Diagnostics)</b></summary>
+
 *   **Edge EKF Modeling:** An onboard ESP32-S3 microcontroller captures battery pack data (voltage $V$, current $I$, and temperature $T$) from either the OBD CAN line or the analog smart shunt retrofit. Running a discrete-time Extended Kalman Filter (EKF), the ESP32 estimates internal resistance ($R_0$) and State of Charge (SoC) on the fly, storing anomaly snapshots locally.
 *   **Cloud LSTM Pipeline:** A local MQTT client streams anomaly triggers and 10-minute battery performance averages to the cloud backend. A pre-trained LSTM neural network evaluates these profiles to predict remaining cycle life, State of Health (SoH), and thermal runaway trajectories. These metrics compile into a signed battery health scorecard, serving as bankable valuation collateral for EV refinancing.
 
-### 3.1.4 CobotSight Module (Human-Safe Vision-Guided Cobotics)
+</details>
+
+<details>
+<summary><b>🤖 Click to expand 3.1.4 CobotSight Module (Human-Safe Vision-Guided Cobotics)</b></summary>
+
 *   **Jetson YOLOv10 Active Loop:** The Jetson Orin Nano runs a TensorRT-quantized YOLOv10-nano model on RGB-D camera feeds to detect operators and classify workplace safety boundaries.
 *   **Proximity Sensor-Fusion:** Merges camera bounding boxes with depth values and backup ultrasonic sensor telemetry.
 *   **Dynamic Velocity & Interrupt Control:** A ROS2 node monitors Euclidean distances between workers and the igus Delta arm:
     - *Safe Zone (>1.2m):* ROS2/MoveIt2 operates the igus delta arm at full path velocity.
     - *Warning Zone (0.5m - 1.2m):* Velocity is scaled down linearly to prevent sudden momentum.
     - *Inner Danger Zone (<0.5m):* Sends a low-level interrupt to the TB6600 stepper drivers to lock the motors immediately.
+
+</details>
 
 
 ---
@@ -146,22 +162,22 @@ What makes our solution unique?
 %%{init: {
   'theme': 'base',
   'themeVariables': {
-    'primaryColor': '#E6F4EA',
-    'primaryTextColor': '#137333',
-    'primaryBorderColor': '#A3E2C9',
-    'lineColor': '#137333',
-    'secondaryColor': '#F1F3F4',
-    'tertiaryColor': '#E8EAED',
+    'primaryColor': '#E2E8F0',
+    'primaryTextColor': '#1E293B',
+    'primaryBorderColor': '#94A3B8',
+    'lineColor': '#475569',
+    'secondaryColor': '#F1F5F9',
+    'tertiaryColor': '#E2E8F0',
     'mainBkg': '#FFFFFF',
-    'nodeBorder': '#DADCE0',
-    'clusterBkg': '#F8F9FA',
-    'clusterBorder': '#BDC1C6',
-    'titleColor': '#202124',
+    'nodeBorder': '#94A3B8',
+    'clusterBkg': '#F8FAFC',
+    'clusterBorder': '#CBD5E1',
+    'titleColor': '#0F172A',
     'edgeLabelBackground':'#FFFFFF',
-    'actorBorder':'#BDC1C6',
-    'actorBkg':'#FFFFFF',
-    'actorTextColor':'#202124',
-    'actorLineColor':'#70757A'
+    'actorBorder':'#94A3B8',
+    'actorBkg':'#E2E8F0',
+    'actorTextColor':'#0F172A',
+    'actorLineColor':'#475569'
   }
 }}%%
 flowchart TB
@@ -237,22 +253,22 @@ flowchart TB
 %%{init: {
   'theme': 'base',
   'themeVariables': {
-    'primaryColor': '#E8F0FE',
-    'primaryTextColor': '#1A73E8',
-    'primaryBorderColor': '#ADCCF9',
-    'lineColor': '#1A73E8',
-    'secondaryColor': '#F1F3F4',
-    'tertiaryColor': '#E8EAED',
+    'primaryColor': '#E2E8F0',
+    'primaryTextColor': '#1E293B',
+    'primaryBorderColor': '#94A3B8',
+    'lineColor': '#475569',
+    'secondaryColor': '#F1F5F9',
+    'tertiaryColor': '#E2E8F0',
     'mainBkg': '#FFFFFF',
-    'nodeBorder': '#DADCE0',
-    'clusterBkg': '#F8F9FA',
-    'clusterBorder': '#BDC1C6',
-    'titleColor': '#202124',
+    'nodeBorder': '#94A3B8',
+    'clusterBkg': '#F8FAFC',
+    'clusterBorder': '#CBD5E1',
+    'titleColor': '#0F172A',
     'edgeLabelBackground':'#FFFFFF',
-    'actorBorder':'#BDC1C6',
-    'actorBkg':'#FFFFFF',
-    'actorTextColor':'#202124',
-    'actorLineColor':'#70757A'
+    'actorBorder':'#94A3B8',
+    'actorBkg':'#E2E8F0',
+    'actorTextColor':'#0F172A',
+    'actorLineColor':'#475569'
   }
 }}%%
 flowchart TD
@@ -468,7 +484,8 @@ Operionix is designed to align with current Indian policies to maximize adoption
 
 # Appendix
 
-## Appendix A: Multi-Agent Stateful Orchestration Protocol (State Transitions)
+<details>
+<summary><b>📖 Click to expand Appendix A: Multi-Agent Stateful Orchestration Protocol (State Transitions)</b></summary>
 
 ### Sourcing Negotiator Agent State Transitions
 1.  **Idle State:** Awaiting query from MSME operator containing required component specs, target price range, and minimum supplier ESG ratings.
@@ -482,9 +499,12 @@ Operionix is designed to align with current Indian policies to maximize adoption
 3.  **Discrepancy Resolution:** If mismatch exceeds ₹100, transitions to notification state, auto-generating a WhatsApp reminder referencing invoice ID and outstanding tax credit value.
 4.  **Resolution Logging:** Transitions to resolved state when supplier updates filings, releasing locked tax credits in the active cash velocity register.
 
+</details>
+
 ---
 
-## Appendix B: Edge Hardware Schematics & Interface Specifications
+<details>
+<summary><b>🔧 Click to expand Appendix B: Edge Hardware Schematics & Interface Specifications</b></summary>
 
 ### VoltSentry Subsystem Hardware
 The VoltSentry hardware collector acts as a robust CAN bus logger. Below is the hardware component list and electrical pin mappings:
@@ -522,9 +542,13 @@ The CobotSight edge workstation relies on low-latency compute and depth imaging 
 2.  **Warning Boundary (0.5m <= Radius <= 1.2m):** Dynamic deceleration. Scales robotic arm travel velocity linearly down to 20% of max feedrate.
 3.  **Safe Zone (Radius > 1.2m):** Unrestricted execution at 100% velocity.
 
+</details>
+
 ---
 
-## Appendix C: Integrated Unified Database Schema
+<details>
+<summary><b>💾 Click to expand Appendix C: Integrated Unified Database Schema</b></summary>
+
 Operionix utilizes a unified relational and time-series database design to log real-time operational events alongside long-term financial profiles.
 
 ```sql
@@ -585,10 +609,16 @@ CREATE TABLE regulatory_policies (
 );
 ```
 
+</details>
+
 ---
 
-## Appendix D: Commercialization & Scalability
+<details>
+<summary><b>📈 Click to expand Appendix D: Commercialization & Scalability</b></summary>
+
 *   **Modular SaaS Licensing:** A pay-as-you-grow model. MSMEs can start with the free software module (GST audits) and add hardware modules (VoltSentry OBD links, CobotSight kits) as operational requirements expand.
 *   **Cooperative Bank SaaS Integrations:** Subscriptions sold directly to regional cooperative and rural banks, who distribute the platform to their MSME clients to reduce credit defaults and de-risk portfolios.
 *   **Certified Partner Network:** Local automation technicians trained as certified Operionix system integrators, providing localized physical assembly and calibration services to MSMEs across industrial hubs.
+
+</details>
 
