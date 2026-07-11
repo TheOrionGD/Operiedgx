@@ -5,7 +5,7 @@
 [![Hackathon](https://img.shields.io/badge/Hackathon-MSME%20Idea%20Hackathon%206.0-BEC2C6?style=for-the-badge&labelColor=2F343F&logo=github)](https://example.com)
 [![Theme](https://img.shields.io/badge/Theme-Industry%204.0%20%26%205.0-BEC2C6?style=for-the-badge&labelColor=2F343F)](https://example.com)
 [![Status](https://img.shields.io/badge/Status-R%26D-BEC2C6?style=for-the-badge&labelColor=2F343F)](https://example.com)
-[![Interactive Blueprint](https://img.shields.io/badge/Interactive-Architecture%20Blueprint-BEC2C6?style=for-the-badge&logo=html5&logoColor=white&labelColor=2F343F)](./index.html)
+[![Interactive Blueprint](https://img.shields.io/badge/Interactive-Architecture%20Blueprint-BEC2C6?style=for-the-badge&logo=html5&logoColor=white&labelColor=2F343F)](https://raw.githack.com/TheOrionGD/Operionix/refs/heads/main/index.html)
 [![License](https://img.shields.io/badge/License-MIT-BEC2C6?style=for-the-badge&labelColor=2F343F)](https://opensource.org/licenses/MIT)
 
 ### 🛠️ Technology Stack & Core Ecosystem
