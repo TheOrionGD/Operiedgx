@@ -1169,10 +1169,96 @@
       justify-content: space-between;
       align-items: center;
     }
+
+    /* Mobile Blocking Overlay */
+    .mobile-only-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-primary);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .mobile-overlay-card {
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .mobile-overlay-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .mobile-overlay-icon i {
+      width: 32px;
+      height: 32px;
+    }
+
+    .mobile-overlay-card h2 {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mobile-overlay-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .mobile-overlay-card .highlight-instruction {
+      color: var(--accent-color);
+      font-weight: 500;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-only-overlay {
+        display: flex;
+      }
+      body {
+        overflow: hidden !important;
+      }
+    }
   </style>
 </head>
 
 <body class="dark-mode">
+
+  <!-- Mobile View Block Overlay -->
+  <div id="mobile-overlay" class="mobile-only-overlay">
+    <div class="mobile-overlay-card">
+      <div class="mobile-overlay-icon">
+        <i data-lucide="monitor"></i>
+      </div>
+      <h2>Desktop View Required</h2>
+      <p>The Operionix Interactive Architecture Blueprint is designed for larger displays to support complex diagnostic nodes, live telemetry streams, and vector layout calculations.</p>
+      <p class="highlight-instruction">Please switch to a desktop web browser or expand your window width to view the platform.</p>
+    </div>
+  </div>
 
   <!-- Immersive Full View SVG Canvas -->
   <div class="canvas-pane" id="canvas-pane">
