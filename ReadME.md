@@ -29,9 +29,11 @@
 |--------|----------|
 | Team Name | Team Operionix |
 | Hackathon Name | MSME Idea Hackathon 6.0 |
-| Project Title | Operionix — Unified Autonomous Multi-Agent and Edge IoT Platform for MSME Operations, Sustainability, and Credit Underwriting |
-| Team Members | Godfrey, +(6 to 4) members |
-| Team Leader | Godfrey |
+| Project Title | Operionix |
+| Tagline | Unified Autonomous Multi-Agent and Edge IoT Platform for MSME Operations, Sustainability, and Credit Underwriting |
+| Team Motto | Innovate, Build, Impact |
+| Team Members | Godfrey and 5 other team members |
+| System Architect | Godfrey |
 | Contact Email | godfreytr.prof@gmail.com |
 | Mentor | Prof.Jasmin R |
 | Selected Theme | Industry 4.0 and 5.0 |
