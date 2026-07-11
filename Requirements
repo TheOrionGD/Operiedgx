@@ -1,0 +1,34 @@
+
+### 🛠️ Hardware Stack
+
+#### 1. VoltSentry (EV Fleet Battery Diagnostics)
+*   **System Microcontroller**: ESP32-S3-WROOM-1 (3.3V DC host for local computations, WiFi/Bluetooth)
+*   **CAN Bus Controller**: MCP2515 (SPI interface) and **TJA1050 CAN Transceiver** (for vehicle OBD-II diagnostics)
+*   **Smart Shunt Retrofit Kit**: Analog shunt resistor (e.g., 100A/75mV), ADS1115 ADC converter, and DS18B20 digital temperature sensors (for e-rickshaws without CAN buses)
+*   **Cellular Modem**: SIM7600G-H (4G LTE/GPS for telemetry streaming)
+*   **Power Regulator**: LM2596 buck converter (stepping down vehicle battery voltage to 5V)
+
+#### 2. CobotSight (Human-Safe Robotic Workstation)
+*   **Edge Compute Unit**: NVIDIA Jetson Orin Nano (8GB) running edge YOLOv10 safety loops
+*   **3D RGB-D Sensor**: Intel RealSense D435 depth camera (in a pressurized, air-purged IP65 enclosure)
+*   **Ultrasonic Proximity Sensors**: MB7389 HRXL-MaxSonar-WR (rugged backup sensors for dusty conditions)
+*   **Robotic Arm**: igus RBTX 4-Axis Delta robotic arm
+*   **Actuator Drivers**: TB6600 stepper motor drivers (with low-level interrupt wiring)
+
+---
+
+### 💻 Software Stack
+
+#### 1. Core Stack & Frameworks
+*   **Frontend**: Next.js 15 (App Router), TypeScript, Tailwind CSS, shadcn/ui, Recharts, Apache ECharts, Leaflet.js
+*   **Backend**: FastAPI, LangGraph, LangChain, LiteLLM API Gateway (Python-based)
+*   **Databases**: PostgreSQL (via Supabase), TimescaleDB (for high-frequency telemetry), pgvector (for policy document semantic search)
+
+#### 2. AI / ML Models
+*   **Orchestration & Reasoning**: Claude 3.5 Sonnet / Llama-3-70B (via Groq API)
+*   **Computer Vision**: YOLOv10-nano (TensorRT-optimized on Jetson) for safety-zone detection
+*   **Time-Series Diagnostics**: Cloud-based LSTM Neural Networks for battery SoH & thermal runway prediction
+
+#### 3. Tools & APIs
+*   **IoT & Robotics Controls**: FreeRTOS (C/C++), ROS2, MoveIt2, and MQTT protocol
+*   **Integrations**: Setu APIs (for GSTN & Account Aggregator), Twilio WhatsApp API, and Microsoft Presidio (for PII scrubbing and compliance with the DPDP Act 2023)
