@@ -1,0 +1,3247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operionix // Interactive Architecture Blueprint</title>
+  <meta name="description"
+    content="Premium, single-file interactive system architecture diagram for Operionix—Unified Autonomous Multi-Agent and Edge IoT Platform for MSME Operations, Sustainability, and Credit Underwriting.">
+  <link rel="icon" type="image/png" href="operionix_icon.png">
+
+  <!-- Google Fonts: Outfit (headings), Inter (body), JetBrains Mono (terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      /* Theme Variables: Default Dark Theme (Midnight Cyber) */
+      --ink: #0B132B;
+      --navy: #1C2541;
+      --navy-mid: #3A506B;
+      --gold: #34D399;
+      --accent: #34D399;
+      --lime: #34D399;
+
+      --bg-primary: #0B132B;
+      --bg-secondary: #1C2541;
+      --border-color: #3A506B;
+      --border-glow: rgba(52, 211, 153, 0.2);
+
+      --text-primary: #FFFFFF;
+      --text-secondary: #94A3B8;
+      --accent-color: #34D399;
+      --accent-glow: rgba(52, 211, 153, 0.4);
+      --accent-bg: rgba(52, 211, 153, 0.1);
+
+      --success: #10B981;
+      --success-glow: rgba(16, 185, 129, 0.4);
+      --warning: #F59E0B;
+      --warning-glow: rgba(245, 158, 11, 0.4);
+      --danger: #EF4444;
+      --danger-glow: rgba(239, 68, 68, 0.4);
+      --danger-bg: rgba(239, 68, 68, 0.1);
+
+      --card-bg: rgba(28, 37, 65, 0.7);
+      --panel-bg: rgba(11, 19, 43, 0.85);
+
+      --font-head: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.4);
+      --shadow-glow: 0 0 15px rgba(52, 211, 153, 0.3);
+
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body.light-mode {
+      /* Theme Variables: Light Theme (Slate Executive) */
+      --ink: #F1F5F9;
+      --navy: #FFFFFF;
+      --navy-mid: #CBD5E1;
+      --gold: #0F766E;
+      --accent: #0F766E;
+      --lime: #34D399;
+
+      --bg-primary: #F1F5F9;
+      --bg-secondary: #FFFFFF;
+      --border-color: #CBD5E1;
+      --border-glow: rgba(15, 118, 110, 0.15);
+
+      --text-primary: #0F766E;
+      --text-secondary: #334155;
+      --accent-color: #0F766E;
+      --accent-glow: rgba(15, 118, 110, 0.25);
+      --accent-bg: rgba(15, 118, 110, 0.08);
+
+      --success: #059669;
+      --success-glow: rgba(5, 150, 105, 0.25);
+      --warning: #D97706;
+      --warning-glow: rgba(217, 119, 6, 0.25);
+      --danger: #DC2626;
+      --danger-glow: rgba(220, 38, 38, 0.25);
+      --danger-bg: rgba(220, 38, 38, 0.08);
+
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --panel-bg: rgba(241, 245, 249, 0.95);
+
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+      --shadow-glow: 0 0 15px rgba(15, 118, 110, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-color);
+    }
+
+    /* Immersive Full Screen Canvas */
+    .canvas-pane {
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: var(--bg-primary);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      z-index: 1;
+    }
+
+    .canvas-pane:active {
+      cursor: grabbing;
+    }
+
+    /* Floating HUD Header (Top) */
+    .floating-hud {
+      position: absolute;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 30px;
+      padding: 0.5rem 1rem 0.5rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .hud-title-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hud-title-area i,
+    .hud-title-area svg {
+      color: var(--accent-color);
+      filter: drop-shadow(0 0 4px var(--accent-color));
+    }
+
+    .hud-title-text h1 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .hud-title-text p {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .hud-search-trigger {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+      min-width: 260px;
+    }
+
+    .hud-search-trigger:hover {
+      border-color: var(--accent-color);
+      color: var(--text-primary);
+      background: var(--accent-bg);
+    }
+
+    /* Floating Command Palette Modal */
+    .palette-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 24, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+      z-index: 1000;
+      animation: fade-in 0.2s ease-out;
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .palette-container {
+      width: 580px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: slide-down 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slide-down {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .palette-search-wrapper {
+      display: flex;
+      align-items: center;
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      gap: 0.75rem;
+    }
+
+    .palette-search-wrapper input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .palette-list {
+      max-height: 350px;
+      overflow-y: auto;
+      padding: 0.5rem;
+    }
+
+    .palette-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .palette-item.active {
+      background: var(--accent-bg);
+      color: var(--accent-color);
+    }
+
+    .palette-item-text {
+      font-weight: 500;
+    }
+
+    .palette-item-cat {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+
+    .palette-item.active .palette-item-cat {
+      background: var(--accent-color);
+      color: var(--ink);
+    }
+
+    .palette-footer {
+      padding: 0.75rem 1rem;
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .palette-footer kbd {
+      background: var(--border-color);
+      color: var(--text-primary);
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      margin: 0 0.1rem;
+    }
+
+    /* Quick Action Dock (Right) */
+    .actions-dock {
+      position: absolute;
+      top: 50%;
+      right: 1.5rem;
+      transform: translateY(-50%);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 0.75rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .dock-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .dock-btn:hover {
+      background: var(--accent-bg);
+      border-color: var(--border-color);
+      color: var(--accent-color);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .dock-btn.active-action-btn {
+      background: var(--accent-color);
+      color: var(--ink);
+      border-color: var(--accent-color);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .canvas-overlay-alert {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger);
+      border-radius: 8px;
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(8px);
+      z-index: 5;
+      animation: alert-pulse 2s infinite ease-in-out;
+      display: none;
+    }
+
+    @keyframes alert-pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.85;
+        transform: scale(0.98);
+      }
+    }
+
+    .canvas-controls {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: var(--card-bg);
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(10px);
+      z-index: 5;
+    }
+
+    .canvas-controls button {
+      padding: 0.5rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      border-radius: 4px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-controls button:hover {
+      background: var(--bg-primary);
+      border-color: var(--border-color);
+      color: var(--accent-color);
+    }
+
+    /* SVG Blueprint Canvas Details */
+    #architecture-svg {
+      width: 100%;
+      height: 100%;
+      user-select: none;
+    }
+
+    .cluster-box {
+      fill: var(--bg-secondary);
+      fill-opacity: 0.4;
+      stroke: var(--border-color);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+      rx: 16;
+      transition: var(--transition);
+    }
+
+    .cluster-box:hover {
+      stroke: var(--accent-color);
+      fill-opacity: 0.5;
+    }
+
+    .cluster-label {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      fill: var(--text-secondary);
+    }
+
+    .path-connection {
+      fill: none;
+      stroke: var(--border-color);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: var(--transition);
+    }
+
+    .path-connection.active-path {
+      stroke: var(--accent-color);
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 5px var(--accent-color));
+      stroke-dasharray: 10 5;
+      animation: dash-animate 1.5s linear infinite;
+    }
+
+    .path-connection.active-path-danger {
+      stroke: var(--danger);
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 5px var(--danger));
+      stroke-dasharray: 10 5;
+      animation: dash-animate 1.5s linear infinite;
+    }
+
+    @keyframes dash-animate {
+      to {
+        stroke-dashoffset: -30;
+      }
+    }
+
+    .interactive-node {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .interactive-node .node-shape {
+      fill: var(--bg-secondary);
+      stroke: var(--border-color);
+      stroke-width: 1.5;
+      rx: 12;
+      transition: var(--transition);
+      filter: drop-shadow(var(--shadow-sm));
+    }
+
+    .interactive-node:hover .node-shape {
+      stroke: var(--accent-color);
+      transform: translateY(-2px);
+      filter: drop-shadow(0 4px 8px var(--border-glow));
+    }
+
+    .interactive-node.selected .node-shape {
+      stroke: var(--accent-color);
+      stroke-width: 2.5;
+      fill: var(--accent-bg);
+      filter: drop-shadow(var(--shadow-glow));
+    }
+
+    .interactive-node.danger-state .node-shape {
+      stroke: var(--danger);
+      fill: var(--danger-bg);
+      filter: drop-shadow(0 0 10px var(--danger-glow));
+    }
+
+    .interactive-node .node-title {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--text-primary);
+    }
+
+    .interactive-node .node-role {
+      font-family: var(--font-body);
+      font-size: 10px;
+      fill: var(--text-secondary);
+    }
+
+    .interactive-node .node-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      fill: var(--accent-color);
+    }
+
+    .interactive-node.danger-state .node-badge {
+      fill: var(--danger);
+    }
+
+    .node-led {
+      transition: var(--transition);
+    }
+
+    .node-led.pulse {
+      animation: led-blink 1s infinite alternate;
+    }
+
+    @keyframes led-blink {
+      0% {
+        opacity: 0.4;
+      }
+
+      100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 4px var(--danger));
+      }
+    }
+
+    /* RIGHT DRAWER: Component Sandbox Inspector */
+    .drawer-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 400px;
+      background-color: var(--panel-bg);
+      border-left: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 50;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(110%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .drawer-body {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      height: 60px;
+    }
+
+    .drawer-header h3 {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* BOTTOM DRAWER: Cockpit Panel (Simulation, Ledger, Terminal) */
+    .drawer-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(110%);
+      width: 1300px;
+      height: 380px;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 50;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(12px);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bottom-split {
+      display: flex;
+      height: calc(100% - 60px);
+      width: 100%;
+    }
+
+    .bottom-pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 1.25rem;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .bottom-pane:last-child {
+      border-right: none;
+    }
+
+    /* Pane 1: Simulation checklist (25%) */
+    .pane-sim {
+      width: 25%;
+    }
+
+    /* Pane 2: Mock Ledger DB (45%) */
+    .pane-ledger {
+      width: 45%;
+      position: relative;
+    }
+
+    /* Pane 3: Console Logs (30%) */
+    .pane-console {
+      width: 30%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-section-title {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-section-desc {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+      line-height: 1.3;
+    }
+
+    /* Simulation Elements */
+    .sim-selector-wrapper {
+      margin-bottom: 0.75rem;
+    }
+
+    .sim-controls-compact {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sim-buttons-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .sim-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 140px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      line-height: 1.3;
+      align-items: flex-start;
+      opacity: 0.4;
+      transition: var(--transition);
+    }
+
+    .checklist-item.active {
+      opacity: 1;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .checklist-item.completed {
+      opacity: 0.8;
+      color: var(--success);
+    }
+
+    .checklist-circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      font-size: 0.6rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .checklist-item.active .checklist-circle {
+      border-color: var(--accent-color);
+      background: var(--accent-bg);
+      color: var(--accent-color);
+    }
+
+    .checklist-item.completed .checklist-circle {
+      border-color: var(--success);
+      background: var(--success);
+      color: var(--bg-secondary);
+    }
+
+    /* Ledger Store Tables */
+    .ledger-tables-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .ledger-banner {
+      padding: 0.5rem;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger);
+      border-radius: 6px;
+      color: var(--danger);
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      animation: alert-pulse 2s infinite ease-in-out;
+    }
+
+    .ledger-table-wrapper {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.7rem;
+      text-align: left;
+    }
+
+    .ledger-table th {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 0.4rem 0.6rem;
+      border-bottom: 1px solid var(--border-color);
+      font-family: var(--font-head);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .ledger-table td {
+      padding: 0.4rem 0.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .ledger-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ledger-table tr.tampered-row td {
+      background-color: rgba(239, 68, 68, 0.07);
+      color: var(--danger) !important;
+    }
+
+    .ledger-badge {
+      font-size: 0.6rem;
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .ledger-badge.matched {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    .ledger-badge.mismatched {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+    }
+
+    /* Terminal Console elements */
+    .terminal-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .terminal-filters {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .filter-pill {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.4rem;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-primary);
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      background: var(--accent-bg);
+    }
+
+    .terminal-output {
+      flex: 1;
+      background: #050b18;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #A5B4FC;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      max-height: 200px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .terminal-line {
+      line-height: 1.35;
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .t-stamp {
+      color: #4F46E5;
+      flex-shrink: 0;
+    }
+
+    .t-tag {
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .t-tag.info {
+      color: #38BDF8;
+    }
+
+    .t-tag.warn {
+      color: #F59E0B;
+    }
+
+    .t-tag.danger {
+      color: #EF4444;
+    }
+
+    .t-tag.success {
+      color: #34D399;
+    }
+
+    .t-tag.edge {
+      color: #A855F7;
+    }
+
+    .t-msg {
+      word-break: break-word;
+    }
+
+    .ledger-overlay-scan {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(11, 19, 43, 0.95);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-color);
+      gap: 0.75rem;
+      display: none;
+      border-radius: 8px;
+    }
+
+    .scan-radar {
+      width: 60px;
+      height: 60px;
+      border: 2px solid var(--accent-color);
+      border-radius: 50%;
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+      animation: spin 1.5s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Sandbox variables inside Inspector drawer */
+    .inspector-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 80%;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .inspector-placeholder i,
+    .inspector-placeholder svg {
+      width: 2.2rem;
+      height: 2.2rem;
+      margin-bottom: 0.75rem;
+      opacity: 0.5;
+    }
+
+    .inspector-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .inspector-node-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      background: var(--accent-bg);
+      color: var(--accent-color);
+      font-weight: 600;
+      align-self: flex-start;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .select-input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem;
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      outline: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .select-input:focus {
+      border-color: var(--accent-color);
+    }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-primary);
+      padding: 0.65rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .toggle-label {
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .switch-track {
+      width: 32px;
+      height: 18px;
+      background: var(--border-color);
+      border-radius: 9px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .switch-thumb {
+      width: 12px;
+      height: 12px;
+      background: var(--text-primary);
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: var(--transition);
+    }
+
+    .toggle-switch.checked .switch-track {
+      background: var(--success);
+    }
+
+    .toggle-switch.checked .switch-thumb {
+      left: 17px;
+      background: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      border-color: var(--accent-color);
+      background-color: var(--accent-bg);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--bg-primary);
+      color: var(--accent-color);
+    }
+
+    .btn-icon {
+      padding: 0.4rem;
+      border-radius: 50%;
+    }
+
+    .text-success {
+      color: var(--success) !important;
+    }
+
+    .text-warning {
+      color: var(--warning) !important;
+    }
+
+    .text-danger {
+      color: var(--danger) !important;
+    }
+
+    .text-accent {
+      color: var(--accent-color) !important;
+    }
+
+    .flex-row-center {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Mobile Blocking Overlay */
+    .mobile-only-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-primary);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .mobile-overlay-card {
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .mobile-overlay-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .mobile-overlay-icon i,
+    .mobile-overlay-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .mobile-overlay-card h2 {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mobile-overlay-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .mobile-overlay-card .highlight-instruction {
+      color: var(--accent-color);
+      font-weight: 500;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-only-overlay {
+        display: flex;
+      }
+      body {
+        overflow: hidden !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="dark-mode">
+
+  <!-- Mobile View Block Overlay -->
+  <div id="mobile-overlay" class="mobile-only-overlay">
+    <div class="mobile-overlay-card">
+      <div class="mobile-overlay-icon">
+        <i data-lucide="monitor"></i>
+      </div>
+      <h2>Desktop View Required</h2>
+      <p>The Operionix Interactive Architecture Blueprint is designed for larger displays to support complex diagnostic nodes, live telemetry streams, and vector layout calculations.</p>
+      <p class="highlight-instruction">Please switch to a desktop web browser or expand your window width to view the platform.</p>
+    </div>
+  </div>
+
+  <!-- Immersive Full View SVG Canvas -->
+  <div class="canvas-pane" id="canvas-pane">
+    <!-- Danger Alert indicator -->
+    <div class="canvas-overlay-alert" id="ledger-alert">
+      <i data-lucide="alert-triangle"></i>
+      <span>DATA ANOMALY: RELATIONAL INCONSISTENCY IN LEDGER</span>
+    </div>
+
+    <!-- Zoom/Pan controller -->
+    <div class="canvas-controls">
+      <button onclick="zoomIn()" title="Zoom In"><i data-lucide="zoom-in"></i></button>
+      <button onclick="zoomOut()" title="Zoom Out"><i data-lucide="zoom-out"></i></button>
+      <button onclick="resetZoomPan()" title="Recenter Blueprint"><i data-lucide="maximize-2"></i></button>
+    </div>
+
+    <!-- SVG System Blueprint -->
+    <svg id="architecture-svg" viewBox="0 0 1600 900">
+      <defs>
+        <!-- Arrow markers -->
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+          orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--border-color)" />
+        </marker>
+        <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+          orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent-color)" />
+        </marker>
+        <marker id="arrow-active-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+          orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--danger)" />
+        </marker>
+
+        <!-- Glow vectors for data flows -->
+        <filter id="glow-packet-green" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+        <filter id="glow-packet-red" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+
+      <!-- SVG Content Group (scaled & panned dynamically) -->
+      <g id="svg-content-group">
+        <!-- SVG Connections -->
+        <path id="path-ui-fastapi" class="path-connection" d="M 310 120 L 440 120" marker-end="url(#arrow)" />
+        <path id="path-fastapi-litellm" class="path-connection" d="M 660 120 L 790 120" marker-end="url(#arrow)" />
+        <path id="path-litellm-llm" class="path-connection" d="M 1010 120 C 1150 120, 1150 560, 1270 560"
+          marker-end="url(#arrow)" />
+        <path id="path-fastapi-ecovest" class="path-connection" d="M 550 160 C 550 220, 580 220, 580 280"
+          marker-end="url(#arrow)" />
+        <path id="path-fastapi-supply" class="path-connection" d="M 570 160 C 570 200, 860 200, 860 280"
+          marker-end="url(#arrow)" />
+        <path id="path-ecovest-postgres" class="path-connection" d="M 580 360 C 580 500, 600 500, 600 640"
+          marker-end="url(#arrow)" />
+        <path id="path-supply-postgres" class="path-connection" d="M 860 360 C 860 500, 600 500, 600 640"
+          marker-end="url(#arrow)" />
+        <path id="path-volt-timescale" class="path-connection" d="M 580 480 C 580 560, 790 560, 790 640"
+          marker-end="url(#arrow)" />
+        <path id="path-cobot-postgres" class="path-connection" d="M 860 480 C 860 560, 600 560, 600 640"
+          marker-end="url(#arrow)" />
+        <path id="path-supply-twilio" class="path-connection" d="M 950 320 L 1270 320" marker-end="url(#arrow)" />
+        <path id="path-supply-setu" class="path-connection" d="M 950 320 C 1100 320, 1100 440, 1270 440"
+          marker-end="url(#arrow)" />
+        <path id="path-ecovest-setu" class="path-connection" d="M 670 320 C 800 320, 1100 440, 1270 440"
+          marker-end="url(#arrow)" />
+        <path id="path-litellm-ecovest" class="path-connection" d="M 900 160 C 900 220, 580 220, 580 280"
+          marker-end="url(#arrow)" />
+        <path id="path-litellm-supply" class="path-connection" d="M 900 160 C 900 220, 860 220, 860 280"
+          marker-end="url(#arrow)" />
+        <path id="path-esp32-timescale" class="path-connection" d="M 205 430 C 450 430, 450 680, 715 680"
+          marker-end="url(#arrow)" />
+        <path id="path-shunt-esp32" class="path-connection" d="M 225 430 L 205 430" marker-end="url(#arrow)" />
+        <path id="path-sensors-jetson" class="path-connection" d="M 225 660 L 205 660" marker-end="url(#arrow)" />
+        <path id="path-jetson-postgres" class="path-connection" d="M 205 660 C 350 660, 350 680, 525 680"
+          marker-end="url(#arrow)" />
+
+        <!-- SVG Clusters -->
+        <g id="cluster-langgraph">
+          <rect class="cluster-box" x="470" y="240" width="480" height="260" />
+          <text class="cluster-label" x="490" y="265">LANGGRAPH STATEFUL MULTI-AGENT SWARM</text>
+        </g>
+        <g id="cluster-db">
+          <rect class="cluster-box" x="480" y="600" width="660" height="190" />
+          <text class="cluster-label" x="500" y="625">DATABASE & PERSISTENCE CORE (DPDP COMPLIANT)</text>
+        </g>
+        <g id="cluster-edge">
+          <rect class="cluster-box" x="40" y="360" width="390" height="430" />
+          <text class="cluster-label" x="60" y="385">EDGE IoT & HARDWARE LAYER</text>
+        </g>
+        <g id="cluster-external">
+          <rect class="cluster-box" x="1220" y="240" width="320" height="450" />
+          <text class="cluster-label" x="1240" y="265">EXTERNAL ENCLAVE & SECURE APIs</text>
+        </g>
+
+        <!-- SVG System Nodes -->
+        <!-- Next.js Dashboard UI -->
+        <g class="interactive-node" id="node-ui-dash" onclick="selectNode('node-ui-dash')">
+          <rect class="node-shape" x="90" y="80" width="220" height="80" />
+          <text class="node-title" x="110" y="112">Next.js 15 Web Dashboard</text>
+          <text class="node-role" x="110" y="130">MSME Front-facing Console</text>
+          <text class="node-badge" x="110" y="145">Active: 2 Users</text>
+          <circle class="node-led" cx="285" cy="120" r="5" fill="var(--success)" />
+        </g>
+        <!-- FastAPI Gateway -->
+        <g class="interactive-node" id="node-fastapi" onclick="selectNode('node-fastapi')">
+          <rect class="node-shape" x="440" y="80" width="220" height="80" />
+          <text class="node-title" x="460" y="112">FastAPI System Gateway</text>
+          <text class="node-role" x="460" y="130">Core REST & WS Interface</text>
+          <text class="node-badge" x="460" y="145">Rate: 42 r/s</text>
+          <circle class="node-led" cx="635" cy="120" r="5" fill="var(--success)" />
+        </g>
+        <!-- LiteLLM API Gateway -->
+        <g class="interactive-node" id="node-litellm" onclick="selectNode('node-litellm')">
+          <rect class="node-shape" x="790" y="80" width="220" height="80" />
+          <text class="node-title" x="810" y="112">LiteLLM API Gateway</text>
+          <text class="node-role" x="810" y="130">Proxy & Provider Gateway</text>
+          <text class="node-badge" x="810" y="145">Status: Idle</text>
+          <circle class="node-led" cx="985" cy="120" r="5" fill="var(--success)" />
+        </g>
+        <!-- EcoVest ESG Agent -->
+        <g class="interactive-node" id="node-agent-ecovest" onclick="selectNode('node-agent-ecovest')">
+          <rect class="node-shape" x="490" y="280" width="180" height="80" />
+          <text class="node-title" x="505" y="312">EcoVest ESG Agent</text>
+          <text class="node-role" x="505" y="330">Sizing & Solar Financing</text>
+          <text class="node-badge" x="505" y="345">Payback: 3.4 yrs</text>
+          <circle class="node-led" cx="650" cy="320" r="5" fill="var(--success)" />
+        </g>
+        <!-- SupplyAgent GST Agent -->
+        <g class="interactive-node" id="node-agent-supply" onclick="selectNode('node-agent-supply')">
+          <rect class="node-shape" x="750" y="280" width="180" height="80" />
+          <text class="node-title" x="765" y="312">SupplyAgent GST Agent</text>
+          <text class="node-role" x="765" y="330">GST Auditor Swarm</text>
+          <text class="node-badge" x="765" y="345">Fuzzy Match: 95%</text>
+          <circle class="node-led" cx="910" cy="320" r="5" fill="var(--success)" />
+        </g>
+        <!-- VoltSentry Fleet Agent -->
+        <g class="interactive-node" id="node-agent-volt" onclick="selectNode('node-agent-volt')">
+          <rect class="node-shape" x="490" y="400" width="180" height="80" />
+          <text class="node-title" x="505" y="432">VoltSentry Fleet Agent</text>
+          <text class="node-role" x="505" y="450">Battery RUL Estimator</text>
+          <text class="node-badge" x="505" y="465">RUL: 2.9 yrs</text>
+          <circle class="node-led" cx="650" cy="440" r="5" fill="var(--success)" />
+        </g>
+        <!-- CobotSight Edge Agent -->
+        <g class="interactive-node" id="node-agent-cobot" onclick="selectNode('node-agent-cobot')">
+          <rect class="node-shape" x="750" y="400" width="180" height="80" />
+          <text class="node-title" x="765" y="432">CobotSight Edge Agent</text>
+          <text class="node-role" x="765" y="450">Dynamic Space Safety</text>
+          <text class="node-badge" x="765" y="465">Purge: 5 PSI</text>
+          <circle class="node-led" cx="910" cy="440" r="5" fill="var(--success)" />
+        </g>
+        <!-- VoltSentry ESP32 Board -->
+        <g class="interactive-node" id="node-edge-esp32" onclick="selectNode('node-edge-esp32')">
+          <rect class="node-shape" x="60" y="400" width="150" height="70" />
+          <text class="node-title" x="75" y="427">VoltSentry ESP32</text>
+          <text class="node-role" x="75" y="442">Analog/CAN Edge Telematics</text>
+          <text class="node-badge" x="75" y="457">SoH: 94.2%</text>
+          <circle class="node-led" cx="190" cy="435" r="5" fill="var(--success)" />
+        </g>
+        <!-- Smart Shunt Retrofit -->
+        <g class="interactive-node" id="node-edge-shunt" onclick="selectNode('node-edge-shunt')">
+          <rect class="node-shape" x="250" y="400" width="150" height="70" />
+          <text class="node-title" x="265" y="427">Smart Shunt</text>
+          <text class="node-role" x="265" y="442">Analog Smart Shunt Kit</text>
+          <text class="node-badge" x="265" y="457">Input: 0.75mΩ</text>
+          <circle class="node-led" cx="380" cy="435" r="5" fill="var(--success)" />
+        </g>
+        <!-- Jetson Orin Nano -->
+        <g class="interactive-node" id="node-edge-jetson" onclick="selectNode('node-edge-jetson')">
+          <rect class="node-shape" x="60" y="630" width="150" height="70" />
+          <text class="node-title" x="75" y="657">Jetson Orin Nano</text>
+          <text class="node-role" x="75" y="672">YOLOv10 Active Loop</text>
+          <text class="node-badge" x="75" y="687">Speed: 100%</text>
+          <circle class="node-led" cx="190" cy="665" r="5" fill="var(--success)" />
+        </g>
+        <!-- Depth Camera / Sensors -->
+        <g class="interactive-node" id="node-edge-sensors" onclick="selectNode('node-edge-sensors')">
+          <rect class="node-shape" x="250" y="630" width="150" height="70" />
+          <text class="node-title" x="265" y="657">Realsense D435</text>
+          <text class="node-role" x="265" y="672">Depth + Ultrasonics</text>
+          <text class="node-badge" x="265" y="687">Dist: 1.8m</text>
+          <circle class="node-led" cx="380" cy="665" r="5" fill="var(--success)" />
+        </g>
+        <!-- Supabase PostgreSQL Ledger -->
+        <g class="interactive-node" id="node-db-postgres" onclick="selectNode('node-db-postgres')">
+          <rect class="node-shape" x="510" y="650" width="180" height="80" />
+          <text class="node-title" x="525" y="682">PostgreSQL Ledger</text>
+          <text class="node-role" x="525" y="700">Relational Ledger Records</text>
+          <text class="node-badge" x="525" y="715">Ledger: Synced</text>
+          <circle class="node-led" cx="670" cy="690" r="5" fill="var(--success)" />
+        </g>
+        <!-- TimescaleDB Time-Series -->
+        <g class="interactive-node" id="node-db-timescale" onclick="selectNode('node-db-timescale')">
+          <rect class="node-shape" x="720" y="650" width="180" height="80" />
+          <text class="node-title" x="735" y="682">TimescaleDB TS</text>
+          <text class="node-role" x="735" y="700">High-Freq EV Telemetry</text>
+          <text class="node-badge" x="735" y="715">TS Hypertable</text>
+          <circle class="node-led" cx="880" cy="690" r="5" fill="var(--success)" />
+        </g>
+        <!-- pgvector Document Store -->
+        <g class="interactive-node" id="node-db-pgvector" onclick="selectNode('node-db-pgvector')">
+          <rect class="node-shape" x="930" y="650" width="180" height="80" />
+          <text class="node-title" x="945" y="682">pgvector RAG Store</text>
+          <text class="node-role" x="945" y="700">Lending Guidelines Context</text>
+          <text class="node-badge" x="945" y="715">Threshold: 0.72</text>
+          <circle class="node-led" cx="1090" cy="690" r="5" fill="var(--success)" />
+        </g>
+        <!-- Twilio WhatsApp API -->
+        <g class="interactive-node" id="node-ext-twilio" onclick="selectNode('node-ext-twilio')">
+          <rect class="node-shape" x="1270" y="280" width="220" height="75" />
+          <text class="node-title" x="1285" y="312">Twilio WhatsApp API</text>
+          <text class="node-role" x="1285" y="330">Automated Vendor Notifications</text>
+          <text class="node-badge" x="1285" y="343">Status: Online</text>
+          <circle class="node-led" cx="1465" cy="317" r="5" fill="var(--success)" />
+        </g>
+        <!-- Setu GSTN & AA API -->
+        <g class="interactive-node" id="node-ext-setu" onclick="selectNode('node-ext-setu')">
+          <rect class="node-shape" x="1270" y="395" width="220" height="75" />
+          <text class="node-title" x="1285" y="427">Setu Regulatory APIs</text>
+          <text class="node-role" x="1285" y="445">GSTN and Account Aggregator</text>
+          <text class="node-badge" x="1285" y="458">AA Rails Active</text>
+          <circle class="node-led" cx="1465" cy="432" r="5" fill="var(--success)" />
+        </g>
+        <!-- LLM Providers (Groq & Anthropic) -->
+        <g class="interactive-node" id="node-ext-llm" onclick="selectNode('node-ext-llm')">
+          <rect class="node-shape" x="1270" y="510" width="220" height="75" />
+          <text class="node-title" x="1285" y="542">Foundation Models</text>
+          <text class="node-role" x="1285" y="560">Reasoning: Llama3 & Claude</text>
+          <text class="node-badge" x="1285" y="573">Groq / Anthropic API</text>
+          <circle class="node-led" cx="1465" cy="547" r="5" fill="var(--success)" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- FLOATING HUD HEADER (Top Center) -->
+  <div class="floating-hud">
+    <div class="hud-title-area">
+      <i data-lucide="cpu" class="w-5 h-5"></i>
+      <div class="hud-title-text">
+        <h1>Operionix</h1>
+        <p>Unified Multi-Agent & Edge IoT Mesh</p>
+      </div>
+    </div>
+
+    <button class="hud-search-trigger" onclick="openCommandPalette()">
+      <i data-lucide="search" class="w-4 h-4"></i>
+      <span>Press ⌘K or Click to search commands...</span>
+    </button>
+  </div>
+
+  <!-- FLOATING QUICK ACTIONS DOCK (Right Edge) -->
+  <div class="actions-dock">
+    <button class="dock-btn" id="btn-action-palette" onclick="openCommandPalette()" title="Toggle Command Palette (⌘K)">
+      <i data-lucide="command"></i>
+    </button>
+    <button class="dock-btn" id="btn-action-inspect" onclick="toggleInspector()" title="Toggle Sandbox Inspector">
+      <i data-lucide="sliders"></i>
+    </button>
+    <button class="dock-btn" id="btn-action-console" onclick="toggleConsoleLedger()" title="Toggle Cockpit Panel">
+      <i data-lucide="layout-panel-left"></i>
+    </button>
+    <button class="dock-btn" onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+      <i data-lucide="sun"></i>
+    </button>
+    <hr style="border:none; border-bottom:1px solid var(--border-color); margin: 0.25rem 0;">
+    <button class="dock-btn" onclick="exportSVG()" title="Export Architecture Blueprint (SVG)">
+      <i data-lucide="download"></i>
+    </button>
+    <button class="dock-btn" onclick="exportLedger()" title="Export Database Ledger (JSON)">
+      <i data-lucide="file-json"></i>
+    </button>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL OVERLAY -->
+  <div class="palette-backdrop" id="command-palette-modal" style="display:none;" onclick="closeCommandPalette(event)">
+    <div class="palette-container" onclick="event.stopPropagation()">
+      <div class="palette-search-wrapper">
+        <i data-lucide="search" class="w-5 h-5 text-secondary"></i>
+        <input type="text" id="palette-search-input" placeholder="Type a command or search system node..."
+          oninput="filterPaletteCommands()">
+      </div>
+      <div class="palette-list" id="palette-list-results">
+        <!-- Results rendered dynamically -->
+      </div>
+      <div class="palette-footer">
+        <span>Use <kbd>↑</kbd> <kbd>↓</kbd> to navigate, <kbd>Enter</kbd> to run, <kbd>Esc</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SLIDE-OVER DRAWER: Component Sandbox Inspector -->
+  <div class="drawer-right" id="inspector-drawer">
+    <div class="drawer-header">
+      <h3><i data-lucide="sliders"></i><span>Component Sandbox</span></h3>
+      <button class="btn btn-icon" onclick="toggleInspector(false)" title="Close Panel"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="inspector-placeholder" class="inspector-placeholder">
+        <i data-lucide="mouse-pointer"></i>
+        <h3>No Node Inspected</h3>
+        <p>Select any node in the SVG diagram on the left, or use the Command Palette (⌘K) to inspect node parameters.
+        </p>
+      </div>
+
+      <div id="inspector-content" style="display:none;" class="inspector-container">
+        <div class="flex-row-center" style="align-items: flex-start;">
+          <div>
+            <span class="inspector-node-badge" id="inspect-node-category">Category</span>
+            <h2 id="inspect-node-name"
+              style="font-family:var(--font-head); color:var(--text-primary); font-size:1.15rem;">Node Name</h2>
+          </div>
+        </div>
+        <hr style="border:none; border-bottom:1px solid var(--border-color)">
+
+        <div>
+          <h4 style="font-size:0.75rem; font-weight:600; color:var(--text-primary); margin-bottom:0.25rem;">Functional
+            Role</h4>
+          <p id="inspect-node-role" style="font-size:0.78rem; line-height:1.4; color:var(--text-secondary);">Role
+            description...</p>
+        </div>
+
+        <div>
+          <h4 style="font-size:0.75rem; font-weight:600; color:var(--text-primary); margin-bottom:0.25rem;">Operational
+            Purpose</h4>
+          <p id="inspect-node-purpose" style="font-size:0.78rem; line-height:1.4; color:var(--text-secondary);">Purpose
+            description...</p>
+        </div>
+
+        <hr style="border:none; border-bottom:1px solid var(--border-color)">
+
+        <div id="inspect-variables-area">
+          <!-- Dyn variable forms -->
+        </div>
+
+        <div id="inspect-outputs-area">
+          <!-- Dyn mathematical results -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SLIDE-OVER COCKPIT DRAWER (Simulation, Ledger DB, Live Logs) -->
+  <div class="drawer-bottom" id="console-ledger-drawer">
+    <div class="drawer-header">
+      <h3><i data-lucide="layout-panel-left"></i><span>Cockpit Operations Desk</span></h3>
+      <button class="btn btn-icon" onclick="toggleConsoleLedger(false)" title="Close Cockpit"><i
+          data-lucide="x"></i></button>
+    </div>
+
+    <div class="bottom-split">
+      <!-- Column 1: Simulation Pipeline (25%) -->
+      <div class="bottom-pane pane-sim">
+        <div class="panel-section-title">
+          <i data-lucide="activity"></i>
+          <span>Simulations</span>
+        </div>
+        <p class="panel-section-desc">Run step-by-step state animations across layers.</p>
+
+        <div class="sim-selector-wrapper">
+          <select class="select-input" id="sim-scenario-select" onchange="selectScenario(this.value)">
+            <option value="" disabled selected>-- Select Scenario --</option>
+            <option value="bidding">1. Sourcing Bidding Cycle</option>
+            <option value="gst">2. GSTR Audit & Escalation</option>
+            <option value="volt">3. VoltSentry Battery Refi</option>
+            <option value="cobot">4. CobotSight Edge Halt</option>
+          </select>
+        </div>
+
+        <div class="sim-controls-compact">
+          <div class="flex-row-center">
+            <span style="font-weight:600; font-size:0.72rem; color:var(--text-primary);">Status:</span>
+            <span id="sim-status-label" class="text-secondary"
+              style="font-size:0.72rem; font-weight:600;">STANDBY</span>
+          </div>
+          <div class="sim-buttons-row">
+            <button class="btn btn-primary" style="flex:1; font-size:0.75rem; padding:0.3rem 0.5rem;" id="sim-start-btn"
+              onclick="startActiveSimulation()" disabled>
+              <i data-lucide="play" class="w-3 h-3"></i><span>Run</span>
+            </button>
+            <button class="btn" style="font-size:0.75rem; padding:0.3rem 0.5rem;" id="sim-stop-btn"
+              onclick="stopActiveSimulation()" disabled>
+              <i data-lucide="square" class="w-3 h-3"></i><span>Halt</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="sim-step-list" id="sim-step-checklist">
+          <div style="text-align:center; padding:1rem; opacity:0.5; font-size:0.7rem;">Select scenario to populate
+            pipelines.</div>
+        </div>
+      </div>
+
+      <!-- Column 2: Relational Ledger (45%) -->
+      <div class="bottom-pane pane-ledger">
+        <div class="ledger-overlay-scan" id="scan-overlay">
+          <div class="scan-radar"></div>
+          <div style="font-family:var(--font-head); font-weight:600; font-size:0.9rem; text-align:center;">
+            RUNNING CRYPTOGRAPHIC AUDIT SCAN
+            <div style="font-size:0.7rem; color:var(--text-secondary); font-weight:400; margin-top:0.15rem;">Checking
+              Merkle Root Signatures</div>
+          </div>
+        </div>
+
+        <div class="flex-row-center" style="margin-bottom: 0.35rem;">
+          <div class="panel-section-title" style="margin-bottom:0;">
+            <i data-lucide="table-properties"></i>
+            <span>Relational Ledger DB</span>
+          </div>
+          <button class="btn btn-primary" style="font-size:0.7rem; padding:0.25rem 0.5rem;" onclick="runLedgerAudit()">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>Audit & Verify</span>
+          </button>
+        </div>
+
+        <div class="ledger-banner" id="ledger-alert-banner" style="display:none;">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          <span>LEDGER INTEGRITY CRISIS: DATA TAMPER DETECTED</span>
+        </div>
+
+        <div class="ledger-tables-stack">
+          <!-- Profile Table -->
+          <div class="ledger-table-wrapper">
+            <table class="ledger-table" id="table-profile">
+              <thead>
+                <tr>
+                  <th>Udyam ID</th>
+                  <th>ESG Score</th>
+                  <th>Credit Limit</th>
+                  <th>Interest Rate</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- Invoices Table -->
+          <div class="ledger-table-wrapper">
+            <table class="ledger-table" id="table-invoices">
+              <thead>
+                <tr>
+                  <th>Invoice No</th>
+                  <th>Supplier</th>
+                  <th>Amount</th>
+                  <th>GST State</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- Batteries Table -->
+          <div class="ledger-table-wrapper">
+            <table class="ledger-table" id="table-batteries">
+              <thead>
+                <tr>
+                  <th>Vehicle</th>
+                  <th>Pack Volt</th>
+                  <th>SoH %</th>
+                  <th>RUL</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: Live Output Terminal (30%) -->
+      <div class="bottom-pane pane-console">
+        <div class="panel-section-title">
+          <i data-lucide="terminal"></i>
+          <span>Live Console log</span>
+        </div>
+
+        <div class="terminal-controls">
+          <div class="terminal-filters">
+            <span class="filter-pill active" onclick="setTerminalFilter('all')">All</span>
+            <span class="filter-pill" onclick="setTerminalFilter('agent')">Agents</span>
+            <span class="filter-pill" onclick="setTerminalFilter('edge')">Edge</span>
+            <span class="filter-pill" onclick="setTerminalFilter('danger')">Errors</span>
+          </div>
+          <button class="btn" style="padding:0.15rem 0.35rem; font-size:0.65rem;" onclick="clearConsole()">
+            <i data-lucide="trash-2" class="w-3 h-3"></i><span>Clear</span>
+          </button>
+        </div>
+
+        <div class="terminal-output" id="terminal-output-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- STATE VARIABLES ---
+    let selectedNodeId = null;
+
+    // --- GRAPHICS DATA / CONFIGURATION ---
+    const nodeData = {
+      'node-ui-dash': {
+        name: "Next.js 15 Web Dashboard",
+        category: "Presentation Layer",
+        role: "Central Operations Console for MSMEs and credit analysts.",
+        purpose: "Displays real-time credit ratings, supplier invoice match statuses, EV battery SOH/RUL telemetry, and factory safety video overlays.",
+        variables: [
+          { id: 'dash-refresh', label: 'Dashboard Refresh Rate', type: 'slider', min: 1, max: 60, val: 5, unit: 's' },
+          { id: 'dash-users', label: 'Active Operator Sessions', type: 'slider', min: 1, max: 10, val: 2, unit: ' users' },
+          { id: 'dash-alerts', label: 'Audio Warnings', type: 'toggle', val: true }
+        ]
+      },
+      'node-fastapi': {
+        name: "FastAPI System Gateway",
+        category: "Gateway Layer",
+        role: "Core API endpoint router and traffic coordinator.",
+        purpose: "Handles web requests, schedules background tasks, and performs compliance and auth verification checks.",
+        variables: [
+          { id: 'gw-ratelimit', label: 'API Rate Limit', type: 'slider', min: 10, max: 200, val: 60, unit: ' req/sec' },
+          { id: 'gw-presidio', label: 'DPDP PII scrubbing (Presidio)', type: 'toggle', val: true }
+        ]
+      },
+      'node-litellm': {
+        name: "LiteLLM API Gateway",
+        category: "Gateway Layer",
+        role: "Standardized model proxy & latency optimizer.",
+        purpose: "Connects internal agents with Groq, Anthropic, and local LSTM engines under a single unified billing & load-balancing interface.",
+        variables: [
+          { id: 'litellm-timeout', label: 'API Call Timeout', type: 'slider', min: 500, max: 10000, val: 3000, unit: ' ms' },
+          { id: 'litellm-fallback', label: 'Automated Provider Fallback', type: 'toggle', val: true }
+        ]
+      },
+      'node-agent-ecovest': {
+        name: "EcoVest ESG & Sizing Agent",
+        category: "LangGraph Swarm Agent",
+        role: "ESG underwriting and solar project audit agent.",
+        purpose: "Ingests electrical and operational logs, calculates optimal solar array capacity (kWp) via sizing math, pre-fills MNRE Component-C forms, and outputs signed audit packages compatible with the RBI Account Aggregator.",
+        variables: [
+          { id: 'eco-roof', label: 'Available Rooftop Area', type: 'slider', min: 50, max: 2000, val: 450, unit: ' m²' },
+          { id: 'eco-tariff', label: 'Historical Grid Tariff', type: 'slider', min: 4, max: 15, val: 8.5, unit: ' ₹/kWh' },
+          { id: 'eco-solar-target', label: 'Solar Sizing Target', type: 'slider', min: 5, max: 200, val: 40, unit: ' kWp' }
+        ],
+        updateCallback: (vars) => {
+          const cost = vars['eco-solar-target'] * 62000;
+          const savings = vars['eco-solar-target'] * 1450 * vars['eco-tariff'];
+          const payback = (cost / savings).toFixed(1);
+
+          document.querySelector('#node-agent-ecovest .node-badge').textContent = `Payback: ${payback} yrs`;
+
+          return `
+            <div class="inspector-output-box">
+              <div class="output-row"><span>Estimated CAPEX:</span> <strong>₹${(cost / 100000).toFixed(2)} Lakhs</strong></div>
+              <div class="output-row"><span>Annual Grid Savings:</span> <strong>₹${(savings / 100000).toFixed(2)} Lakhs</strong></div>
+              <div class="output-row"><span>Solar Payback Term:</span> <strong class="text-accent">${payback} Years</strong></div>
+              <div class="output-row"><span>SIDBI green Loan:</span> <strong class="text-success">QUALIFIED (Rebate 1.25%)</strong></div>
+            </div>
+          `;
+        }
+      },
+      'node-agent-supply': {
+        name: "SupplyAgent Sourcing Agent",
+        category: "LangGraph Swarm Agent",
+        role: "Procurement, pricing contract negotiator, and tax auditor.",
+        purpose: "Orchestrates price curves and game-theoretic negotiations with suppliers while reconciliation loops verify GSTR-2B filing statuses.",
+        variables: [
+          { id: 'supply-target-discount', label: 'Target Reservation Discount', type: 'slider', min: 5, max: 40, val: 15, unit: '%' },
+          { id: 'supply-fuzzy', label: 'Reconciliation Match confidence', type: 'slider', min: 80, max: 100, val: 95, unit: '%' },
+          { id: 'supply-whatsapp', label: 'WhatsApp Escalate Alerts', type: 'toggle', val: true }
+        ],
+        updateCallback: (vars) => {
+          document.querySelector('#node-agent-supply .node-badge').textContent = `Fuzzy Match: ${vars['supply-fuzzy']}%`;
+          return `
+            <div class="inspector-output-box">
+              <div class="output-row"><span>Negotiation Curve:</span> <strong>Alternating Bids</strong></div>
+              <div class="output-row"><span>WhatsApp Reminders:</span> <strong>${vars['supply-whatsapp'] ? '<span class="text-success">Active</span>' : '<span class="text-danger">Inactive</span>'}</strong></div>
+            </div>
+          `;
+        }
+      },
+      'node-agent-volt': {
+        name: "VoltSentry Fleet Agent",
+        category: "LangGraph Swarm Agent",
+        role: "Analyzes high-frequency EV telemetry to evaluate asset health.",
+        purpose: "Receives raw temperature/current metrics, passes them to LSTM prediction pipelines, and updates refinancing scorecards.",
+        variables: [
+          { id: 'volt-cycles', label: 'Battery Charge Cycles', type: 'slider', min: 10, max: 1500, val: 320, unit: ' cycles' },
+          { id: 'volt-refi', label: 'Target Refinance Amount', type: 'slider', min: 50000, max: 300000, val: 150000, unit: ' ₹' }
+        ],
+        updateCallback: (vars) => {
+          const maxCycles = 1200;
+          const rul = Math.max(0.2, ((maxCycles - vars['volt-cycles']) / 300).toFixed(1));
+
+          document.querySelector('#node-agent-volt .node-badge').textContent = `RUL: ${rul} yrs`;
+
+          return `
+            <div class="inspector-output-box">
+              <div class="output-row"><span>Calculated RUL:</span> <strong>${rul} Years</strong></div>
+              <div class="output-row"><span>Health Rating:</span> <strong class="${rul > 1.5 ? 'text-success' : 'text-danger'}">${rul > 1.5 ? 'EXCELLENT' : 'CRITICAL LIMIT'}</strong></div>
+            </div>
+          `;
+        }
+      },
+      'node-agent-cobot': {
+        name: "CobotSight Edge Agent",
+        category: "LangGraph Swarm Agent",
+        role: "Coordinates edge safety thresholds and trajectory override loops.",
+        purpose: "Communicates worker spatial zone crossings to industrial controllers to dynamic brake or slow robotic actuators.",
+        variables: [
+          { id: 'cobot-zonescale', label: 'Warning Deceleration Rate', type: 'slider', min: 10, max: 80, val: 20, unit: '%' },
+          { id: 'cobot-airpump', label: 'Air-Purge Pressure', type: 'slider', min: 0, max: 15, val: 5, unit: ' PSI' }
+        ],
+        updateCallback: (vars) => {
+          document.querySelector('#node-agent-cobot .node-badge').textContent = `Purge: ${vars['cobot-airpump']} PSI`;
+          return `
+            <div class="inspector-output-box">
+              <div class="output-row"><span>Lens Cleaner Purge:</span> <strong>${vars['cobot-airpump'] > 0 ? '<span class="text-success">ON</span>' : '<span class="text-danger">OFF</span>'}</strong></div>
+              <div class="output-row"><span>Warning Zone Speed:</span> <strong>${vars['cobot-zonescale']}% Feedrate</strong></div>
+            </div>
+          `;
+        }
+      },
+      'node-edge-esp32': {
+        name: "VoltSentry ESP32 Board",
+        category: "Edge IoT & Hardware Layer",
+        role: "On-vehicle high frequency telematics controller.",
+        purpose: "Captures cell voltages, smart shunt current draws, and temperatures, runs a local Extended Kalman Filter (EKF) to compute state variables, and streams outputs via MQTT.",
+        variables: [
+          { id: 'esp-volt', label: 'Measured Voltage', type: 'slider', min: 40, max: 60, val: 52, unit: 'V' },
+          { id: 'esp-current', label: 'Measured Current', type: 'slider', min: 0, max: 120, val: 45, unit: 'A' },
+          { id: 'esp-temp', label: 'Cell Pack Temperature', type: 'slider', min: 15, max: 70, val: 32, unit: '°C' },
+          { id: 'esp-mode', label: 'Wiring Mode', type: 'dropdown', options: ['OBD-II CAN Line (MCP2515)', 'Smart Shunt Retrofit Kit'], val: 'Smart Shunt Retrofit Kit' }
+        ],
+        updateCallback: (vars) => {
+          const soc = Math.min(Math.max(((vars['esp-volt'] - 44) / 8) * 100, 0), 100).toFixed(0);
+
+          let baseHealth = 96.5;
+          if (vars['esp-temp'] > 50) {
+            baseHealth -= (vars['esp-temp'] - 50) * 0.45;
+          }
+          const soh = Math.min(Math.max(baseHealth, 12), 100).toFixed(1);
+
+          document.querySelector('#node-edge-esp32 .node-badge').textContent = `SoH: ${soh}%`;
+
+          const ledNode = document.querySelector('#node-edge-esp32 .node-led');
+          if (vars['esp-temp'] > 55) {
+            ledNode.setAttribute('fill', 'var(--danger)');
+            ledNode.classList.add('pulse');
+            logToTerminal(`VoltSentry battery temperature critical (${vars['esp-temp']}°C)! High thermal runaway risk on Cargo #EV-0824.`, 'danger');
+          } else {
+            ledNode.setAttribute('fill', 'var(--success)');
+            ledNode.classList.remove('pulse');
+          }
+
+          return `
+            <div class="inspector-output-box">
+              <div class="output-row"><span>Interface:</span> <strong>${vars['esp-mode']}</strong></div>
+              <div class="output-row"><span>State of Charge (SoC):</span> <strong class="text-accent">${soc}%</strong></div>
+              <div class="output-row"><span>State of Health (SoH):</span> <strong class="text-success">${soh}%</strong></div>
+              <div class="output-row"><span>MQTT Stream Rate:</span> <strong>20 Hz</strong></div>
+            </div>
+          `;
+        }
+      },
+      'node-edge-shunt': {
+        name: "VoltSentry Smart Shunt Retrofit",
+        category: "Edge IoT & Hardware Layer",
+        role: "Inline current, voltage, and thermal measurement unit.",
+        purpose: "Enables battery diagnostics on low-cost fleets (like Indian e-loaders/e-rickshaws) that lack CAN-bus controllers.",
+        variables: [
+          { id: 'shunt-res', label: 'Shunt Resistor Value', type: 'slider', min: 0.1, max: 2.0, val: 0.75, unit: ' mΩ' },
+          { id: 'shunt-adc', label: 'ADS1115 Gain Config', type: 'dropdown', options: ['PGA=1 (4.096V)', 'PGA=2 (2.048V)', 'PGA=4 (1.024V)'], val: 'PGA=2 (2.048V)' }
+        ]
+      },
+      'node-edge-jetson': {
+        name: "CobotSight Jetson Orin Nano",
+        category: "Edge IoT & Hardware Layer",
+        role: "Workstation controller running edge computer vision model.",
+        purpose: "Runs TensorRT-quantized YOLOv10-nano active safety loops on video feeds to detect operators and calculate boundary breaches.",
+        variables: [
+          { id: 'jetson-dist', label: 'Worker Distance', type: 'slider', min: 0.1, max: 2.5, val: 1.8, unit: 'm' },
+          { id: 'jetson-yolo-conf', label: 'YOLO Threshold', type: 'slider', min: 0.1, max: 0.95, val: 0.55, unit: '' },
+          { id: 'jetson-quant', label: 'TensorRT Precision Mode', type: 'dropdown', options: ['FP32 Precision', 'FP16 Mode', 'INT8 Quantized'], val: 'INT8 Quantized' }
+        ],
+        updateCallback: (vars) => {
+          const dist = vars['jetson-dist'];
+          let zone = "SAFE";
+          let velocity = 100;
+          let ledColor = "var(--success)";
+          let labelClass = "text-success";
+          let isHalted = false;
+
+          if (dist < 0.5) {
+            zone = "DANGER (E-Stop)";
+            velocity = 0;
+            ledColor = "var(--danger)";
+            labelClass = "text-danger";
+            isHalted = true;
+          } else if (dist <= 1.2) {
+            zone = "WARNING (Decelerating)";
+            velocity = Math.round(20 + 80 * ((dist - 0.5) / 0.7));
+            ledColor = "var(--warning)";
+            labelClass = "text-warning";
+          }
+
+          document.querySelector('#node-edge-jetson .node-badge').textContent = `Speed: ${velocity}%`;
+          document.querySelector('#node-edge-sensors .node-badge').textContent = `Dist: ${dist}m`;
+
+          const ledJetson = document.querySelector('#node-edge-jetson .node-led');
+          const ledSensors = document.querySelector('#node-edge-sensors .node-led');
+
+          ledJetson.setAttribute('fill', ledColor);
+          ledSensors.setAttribute('fill', ledColor);
+
+          if (isHalted) {
+            ledJetson.classList.add('pulse');
+            logToTerminal(`[EMERGENCY E-STOP] Collision boundary breach at ${dist}m. HALTING Delta arm.`, 'danger');
+          } else {
+            ledJetson.classList.remove('pulse');
+            if (dist <= 1.2) {
+              logToTerminal(`Operator warning zone entry at ${dist}m. Decelerating Delta arm speed to ${velocity}%.`, 'warning');
+            }
+          }
+
+          return `
+            <div class="inspector-output-box">
+              <div class="output-row"><span>Safe Boundary Zone:</span> <strong class="${labelClass}">${zone}</strong></div>
+              <div class="output-row"><span>Actuator Feedrate:</span> <strong class="${labelClass}">${velocity}% Velocity</strong></div>
+              <div class="output-row"><span>Interrupt Relay:</span> <strong>${isHalted ? '<span class="text-danger">TB6600 LOCK (HIGH)</span>' : '<span class="text-success">RELEASED</span>'}</strong></div>
+              <div class="output-row"><span>YOLO Latency:</span> <strong>4.8 ms (${vars['jetson-quant']})</strong></div>
+            </div>
+          `;
+        }
+      },
+      'node-edge-sensors': {
+        name: "Realsense Depth Camera",
+        category: "Edge IoT & Hardware Layer",
+        role: "Primary spatial perception sensor cluster.",
+        purpose: "Captures depth vectors and backup acoustic ranges in highly dusty industrial workshops to bypass visual occlusion.",
+        variables: [
+          { id: 'sensor-filter', label: 'Dust Temporal Filter', type: 'slider', min: 1, max: 10, val: 6, unit: '' },
+          { id: 'sensor-mode', label: 'Active Ranging Method', type: 'dropdown', options: ['Pure Optical (RGB-D)', 'Ultrasonic Array Fallback', 'Sensor-Fusion (Fused)'], val: 'Sensor-Fusion (Fused)' }
+        ]
+      },
+      'node-db-postgres': {
+        name: "PostgreSQL Ledger",
+        category: "Persistence Layer",
+        role: "Core relational enterprise data and audit trail repository.",
+        purpose: "Maintains relational profiles, GSTR purchase registers, transaction validation logs, and encrypted user consents.",
+        variables: [
+          { id: 'db-encrypt', label: 'AES-256 Tablespace Encryption', type: 'toggle', val: true }
+        ]
+      },
+      'node-db-timescale': {
+        name: "TimescaleDB TS",
+        category: "Persistence Layer",
+        role: "High-frequency telemetry storage database.",
+        purpose: "Partitions raw CAN-bus and Shunt current datasets into highly optimized timetables for rapid LSTM predictive queries.",
+        variables: [
+          { id: 'ts-chunk', label: 'Hypertable Partition Interval', type: 'dropdown', options: ['12 Hours', '24 Hours', '7 Days'], val: '24 Hours' }
+        ]
+      },
+      'node-db-pgvector': {
+        name: "pgvector RAG Store",
+        category: "Persistence Layer",
+        role: "Vector database for regulatory guidelines and policy matching.",
+        purpose: "Indexes chunks of SIDBI green lending catalogs, local electricity tariffs, and MNRE subventions for semantic RAG agent searches.",
+        variables: [
+          { id: 'vector-thresh', label: 'Cosine Similarity Threshold', type: 'slider', min: 0.5, max: 0.95, val: 0.72, unit: '' }
+        ]
+      },
+      'node-ext-twilio': {
+        name: "Twilio WhatsApp API",
+        category: "External Services",
+        role: "Automated business message and notification delivery.",
+        purpose: "Fires pre-formatted GSTR discrepancy legal notifications and instant payment links to delinquent vendors to release tax credits.",
+        variables: [
+          { id: 'twilio-retry', label: 'Max Message Retries', type: 'slider', min: 1, max: 5, val: 3, unit: ' retries' }
+        ]
+      },
+      'node-ext-setu': {
+        name: "Setu Regulatory APIs",
+        category: "External Services",
+        role: "Official financial and regulatory data pipe integration.",
+        purpose: "Queries live government GST tax ledgers (GSTR-2B) and pushes consent-based credit scorecards to registered banking portals.",
+        variables: [
+          { id: 'setu-sandbox', label: 'Sandbox Mock Mode', type: 'toggle', val: false }
+        ]
+      },
+      'node-ext-llm': {
+        name: "Foundation Models",
+        category: "External Services",
+        role: "Advanced cognitive reasoning engines.",
+        purpose: "Executes agent instructions, evaluates negotiations, and builds SIDBI compliance templates.",
+        variables: [
+          { id: 'llm-temp', label: 'Agent Temperature', type: 'slider', min: 0.0, max: 1.0, val: 0.2, unit: '' }
+        ]
+      }
+    };
+
+    // --- LEDGER DATABASE ORIGINAL STATE ---
+    let ledgerState = {
+      profile: { udyam: "UDYAM-MH-12-00918", company: "Operionix Mfg", esg: 82, credit: 1500000, interest: 8.5 },
+      invoices: [
+        { id: "INV-2026-9041", supplier: "Apex Steel Ltd", amount: 190000, status: "MATCHED", tampered: false },
+        { id: "INV-2026-9042", supplier: "Shree Logistics", amount: 85000, status: "MATCHED", tampered: false }
+      ],
+      batteries: [
+        { id: "EV-LOADER-0824", volt: "52.2V", soh: 94.2, rul: "4.2 Yrs", tampered: false },
+        { id: "EV-LOADER-0825", volt: "51.8V", soh: 91.0, rul: "3.8 Yrs", tampered: false }
+      ]
+    };
+
+    const backupLedgerState = JSON.parse(JSON.stringify(ledgerState));
+
+    // --- GLOBAL ZOOM & PAN ---
+    let zoom = 1.0;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    const svg = document.getElementById('architecture-svg');
+    const contentGroup = document.getElementById('svg-content-group');
+
+    svg.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.interactive-node') || e.target.closest('button')) return;
+      isDragging = true;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+      svg.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      updateTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      svg.style.cursor = 'grab';
+    });
+
+    svg.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const scale = e.deltaY < 0 ? 1.1 : 0.9;
+      const newZoom = Math.min(Math.max(zoom * scale, 0.5), 3.0);
+      zoom = newZoom;
+      updateTransform();
+    });
+
+    function updateTransform() {
+      contentGroup.setAttribute('transform', `translate(${panX}, ${panY}) scale(${zoom})`);
+    }
+
+    function zoomIn() {
+      zoom = Math.min(zoom * 1.2, 3.0);
+      updateTransform();
+    }
+
+    // Zoom out cap at 0.5 to keep in frame
+    function zoomOut() {
+      zoom = Math.max(zoom / 1.2, 0.5);
+      updateTransform();
+    }
+
+    function resetZoomPan() {
+      zoom = 1.0;
+      panX = 0;
+      panY = 0;
+      updateTransform();
+    }
+
+    // --- THEME ENGINE ---
+    function toggleTheme() {
+      const body = document.body;
+      const btn = document.getElementById('theme-toggle-btn');
+
+      if (body.classList.contains('light-mode')) {
+        body.classList.remove('light-mode');
+        btn.innerHTML = `<i data-lucide="sun"></i>`;
+        logToTerminal("Switched console display theme to default Midnight Cyber (Dark Mode).", "info");
+      } else {
+        body.classList.add('light-mode');
+        btn.innerHTML = `<i data-lucide="moon"></i>`;
+        logToTerminal("Switched console display theme to Slate Executive (Light Mode).", "info");
+      }
+      lucide.createIcons();
+    }
+
+    // --- SLIDE OUT DRAWER INTERFACE TOGGLES ---
+    let inspectorOpen = false;
+    let consoleLedgerOpen = false;
+
+    function toggleInspector(forceState) {
+      const drawer = document.getElementById('inspector-drawer');
+      const btn = document.getElementById('btn-action-inspect');
+
+      if (forceState !== undefined) {
+        inspectorOpen = forceState;
+      } else {
+        inspectorOpen = !inspectorOpen;
+      }
+
+      if (inspectorOpen) {
+        drawer.style.transform = 'translateX(0)';
+        btn.classList.add('active-action-btn');
+      } else {
+        drawer.style.transform = 'translateX(110%)';
+        btn.classList.remove('active-action-btn');
+      }
+    }
+
+    function toggleConsoleLedger(forceState) {
+      const drawer = document.getElementById('console-ledger-drawer');
+      const btn = document.getElementById('btn-action-console');
+
+      if (forceState !== undefined) {
+        consoleLedgerOpen = forceState;
+      } else {
+        consoleLedgerOpen = !consoleLedgerOpen;
+      }
+
+      if (consoleLedgerOpen) {
+        drawer.style.transform = 'translateX(-50%) translateY(0)';
+        btn.classList.add('active-action-btn');
+        renderLedgerTables();
+      } else {
+        drawer.style.transform = 'translateX(-50%) translateY(110%)';
+        btn.classList.remove('active-action-btn');
+      }
+    }
+
+    // --- SEARCH / COMMAND PALETTE ENGINE ---
+    let activePaletteIndex = 0;
+    let filteredCommands = [];
+
+    const commands = [
+      { text: "Run Simulation: Sourcing Bidding Cycle", category: "Simulation", action: () => triggerScenario('bidding') },
+      { text: "Run Simulation: GST Audit & WhatsApp Escalation", category: "Simulation", action: () => triggerScenario('gst') },
+      { text: "Run Simulation: VoltSentry Battery Refinancing", category: "Simulation", action: () => triggerScenario('volt') },
+      { text: "Run Simulation: CobotSight Edge Safety Halt", category: "Simulation", action: () => triggerScenario('cobot') },
+      { text: "Verify Ledger DB (Consensus Restore)", category: "Security", action: () => runLedgerAudit() },
+      { text: "Inject Data Tamper: GSTR Invoice Mismatch", category: "Security", action: () => tamperInvoice(0) },
+      { text: "Inject Data Tamper: Battery Health Anomaly", category: "Security", action: () => tamperBattery(0) },
+      { text: "Toggle Interface Theme (Dark/Light)", category: "Utility", action: () => toggleTheme() },
+      { text: "Toggle Inspector Panel Side-drawer", category: "Utility", action: () => toggleInspector() },
+      { text: "Toggle Cockpit Control Panel", category: "Utility", action: () => toggleConsoleLedger() },
+      { text: "Export Current Architecture Blueprint (SVG)", category: "Utility", action: () => exportSVG() },
+      { text: "Export Ledger Database Records (JSON)", category: "Utility", action: () => exportLedger() },
+      { text: "Clear Console Logs", category: "Utility", action: () => clearConsole() },
+      { text: "Reset Blueprint Zoom & Pan", category: "Utility", action: () => resetZoomPan() },
+      // Nodes
+      { text: "Inspect: Next.js 15 Web Dashboard", category: "Node", action: () => selectNode('node-ui-dash') },
+      { text: "Inspect: FastAPI System Gateway", category: "Node", action: () => selectNode('node-fastapi') },
+      { text: "Inspect: LiteLLM API Gateway", category: "Node", action: () => selectNode('node-litellm') },
+      { text: "Inspect: EcoVest ESG Agent", category: "Node", action: () => selectNode('node-agent-ecovest') },
+      { text: "Inspect: SupplyAgent Sourcing Agent", category: "Node", action: () => selectNode('node-agent-supply') },
+      { text: "Inspect: VoltSentry Fleet Agent", category: "Node", action: () => selectNode('node-agent-volt') },
+      { text: "Inspect: CobotSight Edge Agent", category: "Node", action: () => selectNode('node-agent-cobot') },
+      { text: "Inspect: VoltSentry ESP32 Edge Board", category: "Node", action: () => selectNode('node-edge-esp32') },
+      { text: "Inspect: VoltSentry Smart Shunt Retrofit", category: "Node", action: () => selectNode('node-edge-shunt') },
+      { text: "Inspect: CobotSight Jetson Orin Nano", category: "Node", action: () => selectNode('node-edge-jetson') },
+      { text: "Inspect: Realsense Depth Camera", category: "Node", action: () => selectNode('node-edge-sensors') },
+      { text: "Inspect: PostgreSQL Relational Ledger", category: "Node", action: () => selectNode('node-db-postgres') },
+      { text: "Inspect: TimescaleDB Time-Series", category: "Node", action: () => selectNode('node-db-timescale') },
+      { text: "Inspect: pgvector RAG Store", category: "Node", action: () => selectNode('node-db-pgvector') },
+      { text: "Inspect: Twilio WhatsApp API", category: "Node", action: () => selectNode('node-ext-twilio') },
+      { text: "Inspect: Setu Regulatory APIs", category: "Node", action: () => selectNode('node-ext-setu') },
+      { text: "Inspect: Groq & Anthropic Foundation Models", category: "Node", action: () => selectNode('node-ext-llm') }
+    ];
+
+    function openCommandPalette() {
+      const modal = document.getElementById('command-palette-modal');
+      modal.style.display = 'flex';
+      const input = document.getElementById('palette-search-input');
+      input.value = '';
+      input.focus();
+      filterPaletteCommands();
+    }
+
+    function closeCommandPalette(e) {
+      document.getElementById('command-palette-modal').style.display = 'none';
+    }
+
+    function filterPaletteCommands() {
+      const query = document.getElementById('palette-search-input').value.toLowerCase();
+
+      if (!query) {
+        filteredCommands = [...commands];
+      } else {
+        filteredCommands = commands.filter(cmd =>
+          cmd.text.toLowerCase().includes(query) ||
+          cmd.category.toLowerCase().includes(query)
+        );
+      }
+
+      activePaletteIndex = 0;
+      renderPaletteResults();
+    }
+
+    function renderPaletteResults() {
+      const list = document.getElementById('palette-list-results');
+      list.innerHTML = '';
+
+      if (filteredCommands.length === 0) {
+        list.innerHTML = `<div style="padding:1.5rem; text-align:center; font-size:0.85rem; opacity:0.5">No matching commands found.</div>`;
+        return;
+      }
+
+      filteredCommands.forEach((cmd, idx) => {
+        const item = document.createElement('div');
+        item.className = `palette-item ${idx === activePaletteIndex ? 'active' : ''}`;
+        item.innerHTML = `
+          <span class="palette-item-text">${cmd.text}</span>
+          <span class="palette-item-cat">${cmd.category.toUpperCase()}</span>
+        `;
+
+        item.addEventListener('mouseenter', () => {
+          activePaletteIndex = idx;
+          renderPaletteResults();
+        });
+
+        item.addEventListener('click', () => {
+          executePaletteCommand(cmd);
+        });
+
+        list.appendChild(item);
+      });
+
+      // Auto scroll active item into view
+      const activeEl = list.querySelector('.palette-item.active');
+      if (activeEl) {
+        activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function executePaletteCommand(cmd) {
+      closeCommandPalette();
+      cmd.action();
+    }
+
+    // Keyboard navigation in Command Palette
+    window.addEventListener('keydown', (e) => {
+      // Toggle Ctrl+K or Cmd+K
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const modal = document.getElementById('command-palette-modal');
+        if (modal.style.display === 'flex') {
+          closeCommandPalette();
+        } else {
+          openCommandPalette();
+        }
+        return;
+      }
+
+      const modal = document.getElementById('command-palette-modal');
+      if (modal.style.display !== 'flex') return;
+
+      if (e.key === 'Escape') {
+        closeCommandPalette();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activePaletteIndex = (activePaletteIndex + 1) % filteredCommands.length;
+        renderPaletteResults();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activePaletteIndex = (activePaletteIndex - 1 + filteredCommands.length) % filteredCommands.length;
+        renderPaletteResults();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (filteredCommands[activePaletteIndex]) {
+          executePaletteCommand(filteredCommands[activePaletteIndex]);
+        }
+      }
+    });
+
+    // --- TERMINAL LOGGER SYSTEM ---
+    let logsArray = [];
+    let currentFilter = 'all';
+
+    function logToTerminal(message, tag = 'info') {
+      const timestamp = new Date().toLocaleTimeString();
+      const logEntry = { timestamp, message, tag };
+      logsArray.push(logEntry);
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const box = document.getElementById('terminal-output-box');
+      if (!box) return;
+
+      box.innerHTML = '';
+
+      const filtered = logsArray.filter(log => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'danger') return log.tag === 'danger' || log.tag === 'warn';
+        if (currentFilter === 'edge') return log.tag === 'edge';
+        if (currentFilter === 'agent') return log.tag === 'agent';
+        return true;
+      });
+
+      filtered.forEach(log => {
+        const line = document.createElement('div');
+        line.className = 'terminal-line';
+        line.innerHTML = `
+          <span class="t-stamp">[${log.timestamp}]</span>
+          <span class="t-tag ${log.tag}">${log.tag.toUpperCase()}:</span>
+          <span class="t-msg">${log.message}</span>
+        `;
+        box.appendChild(line);
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function setTerminalFilter(filterType) {
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.classList.remove('active');
+        if (pill.innerText.toLowerCase() === filterType || (filterType === 'all' && pill.innerText.toLowerCase() === 'all')) {
+          pill.classList.add('active');
+        }
+      });
+      currentFilter = filterType;
+      renderLogs();
+    }
+
+    function clearConsole() {
+      logsArray = [];
+      renderLogs();
+    }
+
+    // --- MOCK STATE LEDGER STORE SYSTEM ---
+    function renderLedgerTables() {
+      const profileBody = document.querySelector('#table-profile tbody');
+      if (!profileBody) return;
+
+      profileBody.innerHTML = `
+        <tr class="${ledgerState.profile.esg < 80 ? 'tampered-row' : ''}">
+          <td>${ledgerState.profile.udyam}</td>
+          <td><strong style="color:var(--accent-color)">${ledgerState.profile.esg}/100</strong></td>
+          <td>₹${ledgerState.profile.credit.toLocaleString('en-IN')}</td>
+          <td>${ledgerState.profile.interest}%</td>
+        </tr>
+      `;
+
+      const invoiceBody = document.querySelector('#table-invoices tbody');
+      invoiceBody.innerHTML = '';
+      ledgerState.invoices.forEach((inv, index) => {
+        const row = document.createElement('tr');
+        if (inv.tampered) row.className = 'tampered-row';
+        row.innerHTML = `
+          <td>${inv.id}</td>
+          <td>${inv.supplier}</td>
+          <td>₹${inv.amount.toLocaleString('en-IN')}</td>
+          <td><span class="ledger-badge ${inv.status.toLowerCase()}">${inv.status}</span></td>
+          <td>
+            ${inv.tampered
+            ? `<span style="font-weight:600">Tampered</span>`
+            : `<button class="btn" style="padding:0.15rem 0.35rem; font-size:0.6rem;" onclick="tamperInvoice(${index})">Tamper</button>`
+          }
+          </td>
+        `;
+        invoiceBody.appendChild(row);
+      });
+
+      const batteryBody = document.querySelector('#table-batteries tbody');
+      batteryBody.innerHTML = '';
+      ledgerState.batteries.forEach((bat, index) => {
+        const row = document.createElement('tr');
+        if (bat.tampered) row.className = 'tampered-row';
+        row.innerHTML = `
+          <td>${bat.id}</td>
+          <td>${bat.volt}</td>
+          <td>${bat.soh}%</td>
+          <td>${bat.rul}</td>
+          <td>
+            ${bat.tampered
+            ? `<span style="font-weight:600">Tampered</span>`
+            : `<button class="btn" style="padding:0.15rem 0.35rem; font-size:0.6rem;" onclick="tamperBattery(${index})">Tamper</button>`
+          }
+          </td>
+        `;
+        batteryBody.appendChild(row);
+      });
+
+      const hasTampers = ledgerState.invoices.some(i => i.tampered) || ledgerState.batteries.some(b => b.tampered);
+      const alertBadge = document.getElementById('ledger-alert');
+      const alertBanner = document.getElementById('ledger-alert-banner');
+
+      if (hasTampers) {
+        alertBadge.style.display = 'flex';
+        alertBanner.style.display = 'flex';
+      } else {
+        alertBadge.style.display = 'none';
+        alertBanner.style.display = 'none';
+      }
+    }
+
+    function tamperInvoice(index) {
+      ledgerState.invoices[index].status = "MISMATCHED";
+      ledgerState.invoices[index].tampered = true;
+
+      ledgerState.profile.esg = 64;
+      ledgerState.profile.credit = 850000;
+      ledgerState.profile.interest = 11.5;
+
+      document.querySelector('#node-agent-ecovest .node-badge').textContent = `Payback: 6.2 yrs`;
+      document.querySelector('#node-agent-ecovest .node-led').setAttribute('fill', 'var(--warning)');
+      document.querySelector('#node-agent-supply .node-badge').textContent = `Mismatch!`;
+      document.querySelector('#node-agent-supply .node-led').setAttribute('fill', 'var(--danger)');
+
+      logToTerminal(`SECURITY ALERT: Relational table hash mismatch detected in transaction ledgers. Invoice ${ledgerState.invoices[index].id} status was tampered to MISMATCHED. Input Tax Credit locked. MSME ESG Score dropped to 64. Refinancing interest rates surged.`, 'danger');
+
+      toggleConsoleLedger(true);
+      renderLedgerTables();
+    }
+
+    function tamperBattery(index) {
+      ledgerState.batteries[index].soh = 42.1;
+      ledgerState.batteries[index].rul = "0.6 Yrs";
+      ledgerState.batteries[index].tampered = true;
+
+      ledgerState.profile.credit = 1200000;
+
+      document.querySelector('#node-edge-esp32 .node-badge').textContent = `SoH: 42.1%`;
+      document.querySelector('#node-edge-esp32 .node-led').setAttribute('fill', 'var(--danger)');
+      document.querySelector('#node-edge-esp32 .node-led').classList.add('pulse');
+
+      document.querySelector('#node-agent-volt .node-badge').textContent = `RUL: 0.6 yrs`;
+      document.querySelector('#node-agent-volt .node-led').setAttribute('fill', 'var(--danger)');
+
+      logToTerminal(`SECURITY ALERT: Time-series telematics anomaly logged for unit ${ledgerState.batteries[index].id}. State of Health (SoH) metrics tampered to 42.1%. Risk coefficient increased. Credit capacity downgraded.`, 'danger');
+
+      toggleConsoleLedger(true);
+      renderLedgerTables();
+    }
+
+    function runLedgerAudit() {
+      const overlay = document.getElementById('scan-overlay');
+      overlay.style.display = 'flex';
+
+      logToTerminal("Audit: Initialized cryptographic ledger consistency verification...", "info");
+      logToTerminal("Audit: Comparing Merkle Tree root hashes against backup nodes...", "info");
+
+      setTimeout(() => {
+        overlay.style.display = 'none';
+
+        ledgerState = JSON.parse(JSON.stringify(backupLedgerState));
+
+        // Reset variable configurations in inspector back to defaults
+        nodeData['node-edge-esp32'].variables.find(v => v.id === 'esp-volt').val = 52;
+        nodeData['node-edge-esp32'].variables.find(v => v.id === 'esp-temp').val = 32;
+        nodeData['node-agent-ecovest'].variables.find(v => v.id === 'eco-solar-target').val = 40;
+
+        // Sync node callbacks to refresh graphics and badges
+        Object.keys(nodeData).forEach(nodeId => {
+          runNodeCallback(nodeId);
+        });
+
+        // Restore SVG Node representations
+        document.querySelector('#node-agent-ecovest .node-badge').textContent = `Payback: 3.4 yrs`;
+        document.querySelector('#node-agent-ecovest .node-led').setAttribute('fill', 'var(--success)');
+
+        document.querySelector('#node-agent-supply .node-badge').textContent = `Fuzzy Match: 95%`;
+        document.querySelector('#node-agent-supply .node-led').setAttribute('fill', 'var(--success)');
+
+        document.querySelector('#node-edge-esp32 .node-badge').textContent = `SoH: 94.2%`;
+        document.querySelector('#node-edge-esp32 .node-led').setAttribute('fill', 'var(--success)');
+        document.querySelector('#node-edge-esp32 .node-led').classList.remove('pulse');
+
+        document.querySelector('#node-agent-volt .node-badge').textContent = `RUL: 2.9 yrs`;
+        document.querySelector('#node-agent-volt .node-led').setAttribute('fill', 'var(--success)');
+
+        logToTerminal("Audit: Cryptographic hash comparison completed. Data integrity violation resolved.", "success");
+        logToTerminal("Audit: Restored tables: [msme_profile, ledger_entries, battery_telemetry] from secure backups.", "success");
+        logToTerminal("Audit: Re-adjusting financial credit and interest rates to baseline values.", "success");
+
+        // Refresh Inspector display if currently selected
+        if (selectedNodeId) {
+          selectNode(selectedNodeId);
+        }
+
+        toggleConsoleLedger(true);
+        renderLedgerTables();
+      }, 2500);
+    }
+
+
+    // --- INSPECTOR SANDBOX SYSTEM ---
+    function selectNode(nodeId) {
+      deselectAllNodes();
+
+      selectedNodeId = nodeId;
+      const nodeEl = document.getElementById(nodeId);
+      if (nodeEl) nodeEl.classList.add('selected');
+
+      const config = nodeData[nodeId];
+      if (!config) return;
+
+      document.getElementById('inspector-placeholder').style.display = 'none';
+      const content = document.getElementById('inspector-content');
+      content.style.display = 'flex';
+
+      document.getElementById('inspect-node-category').textContent = config.category;
+      document.getElementById('inspect-node-name').textContent = config.name;
+      document.getElementById('inspect-node-role').textContent = config.role;
+      document.getElementById('inspect-node-purpose').textContent = config.purpose;
+
+      const varsArea = document.getElementById('inspect-variables-area');
+      varsArea.innerHTML = '';
+
+      if (config.variables && config.variables.length > 0) {
+        config.variables.forEach(v => {
+          const group = document.createElement('div');
+          group.className = 'form-group';
+          group.style.marginBottom = '1rem';
+
+          if (v.type === 'slider') {
+            group.innerHTML = `
+              <div class="slider-header" style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.25rem;">
+                <label for="input-${v.id}" style="font-weight:500">${v.label}</label>
+                <span id="label-val-${v.id}" style="font-family:var(--font-mono); font-weight:600; color:var(--accent-color)">${v.val}${v.unit}</span>
+              </div>
+              <input type="range" class="range-input" id="input-${v.id}" min="${v.min}" max="${v.max}" value="${v.val}" step="${v.min === 0.1 ? 0.05 : 1}" oninput="updateNodeVariable('${nodeId}', '${v.id}', this.value)">
+            `;
+          } else if (v.type === 'toggle') {
+            group.innerHTML = `
+              <div class="toggle-switch ${v.val ? 'checked' : ''}" onclick="toggleNodeVariable('${nodeId}', '${v.id}')" id="toggle-${v.id}">
+                <span class="toggle-label">${v.label}</span>
+                <div class="switch-track">
+                  <div class="switch-thumb"></div>
+                </div>
+              </div>
+            `;
+          } else if (v.type === 'dropdown') {
+            let optionsHtml = '';
+            v.options.forEach(opt => {
+              optionsHtml += `<option value="${opt}" ${opt === v.val ? 'selected' : ''}>${opt}</option>`;
+            });
+            group.innerHTML = `
+              <label for="input-${v.id}" style="margin-bottom:0.25rem; font-weight:500;">${v.label}</label>
+              <select class="select-input" id="input-${v.id}" onchange="updateNodeVariable('${nodeId}', '${v.id}', this.value)">
+                ${optionsHtml}
+              </select>
+            `;
+          }
+          varsArea.appendChild(group);
+        });
+      } else {
+        varsArea.innerHTML = `<p style="font-size:0.8rem; opacity:0.5; text-align:center;">No variables customizable for this node.</p>`;
+      }
+
+      runNodeCallback(nodeId);
+      toggleInspector(true);
+    }
+
+    function deselectAllNodes() {
+      document.querySelectorAll('.interactive-node').forEach(n => n.classList.remove('selected'));
+      document.getElementById('inspector-content').style.display = 'none';
+      document.getElementById('inspector-placeholder').style.display = 'flex';
+      selectedNodeId = null;
+    }
+
+    function updateNodeVariable(nodeId, varId, value) {
+      const config = nodeData[nodeId];
+      if (!config) return;
+
+      const variable = config.variables.find(v => v.id === varId);
+      if (!variable) return;
+
+      const parsedValue = isNaN(value) ? value : Number(value);
+      variable.val = parsedValue;
+
+      const valLabel = document.getElementById(`label-val-${varId}`);
+      if (valLabel) {
+        valLabel.textContent = `${parsedValue}${variable.unit || ''}`;
+      }
+
+      logToTerminal(`[CONFIG] Modify: ${config.name} variable [${varId}] set to: ${parsedValue}.`, 'edge');
+      runNodeCallback(nodeId);
+    }
+
+    function toggleNodeVariable(nodeId, varId) {
+      const config = nodeData[nodeId];
+      if (!config) return;
+
+      const variable = config.variables.find(v => v.id === varId);
+      if (!variable) return;
+
+      variable.val = !variable.val;
+      const switchEl = document.getElementById(`toggle-${varId}`);
+      if (variable.val) {
+        switchEl.classList.add('checked');
+      } else {
+        switchEl.classList.remove('checked');
+      }
+
+      logToTerminal(`[CONFIG] Toggle: ${config.name} option [${varId}] set to: ${variable.val ? 'ENABLED' : 'DISABLED'}.`, 'edge');
+      runNodeCallback(nodeId);
+    }
+
+    function runNodeCallback(nodeId) {
+      const config = nodeData[nodeId];
+      if (!config || !config.updateCallback) {
+        document.getElementById('inspect-outputs-area').innerHTML = '';
+        return;
+      }
+
+      const variablesMap = {};
+      config.variables.forEach(v => {
+        variablesMap[v.id] = v.val;
+      });
+
+      const outputsArea = document.getElementById('inspect-outputs-area');
+      outputsArea.innerHTML = config.updateCallback(variablesMap);
+    }
+
+
+    // --- SIMULATION ENGINE ---
+    let simInterval = null;
+    let simSteps = [];
+    let currentStepIndex = 0;
+    let activeScenarioId = null;
+    let currentSpeed = 1200;
+
+    const scenarios = {
+      bidding: {
+        title: "Normal Procurement & Bidding",
+        steps: [
+          {
+            desc: "1. MSME requests raw materials from UI Console.",
+            action: () => {
+              logToTerminal("Demo: MSME Operator creates RFQ for 15 tons Structural Steel.", "info");
+              animateDataPacket("path-ui-fastapi", "#34D399");
+              pulseNodeLED("node-ui-dash", "var(--success)");
+            }
+          },
+          {
+            desc: "2. Gateway routes request to LangGraph Swarm.",
+            action: () => {
+              logToTerminal("Demo: FastAPI Gateway maps authorization codes and forwards payload.", "info");
+              animateDataPacket("path-fastapi-supply", "#34D399");
+              pulseNodeLED("node-fastapi", "var(--success)");
+            }
+          },
+          {
+            desc: "3. SupplyAgent initializes price curves.",
+            action: () => {
+              logToTerminal("Demo: Sourcing Swarm spawns LangGraph Negotiator Agent.", "agent");
+              animateDataPacket("path-litellm-supply", "#34D399", true);
+              pulseNodeLED("node-agent-supply", "var(--success)");
+            }
+          },
+          {
+            desc: "4. Sourcing agent consults LiteLLM and LLM models.",
+            action: () => {
+              logToTerminal("Demo: Consults Groq/Anthropic for supplier bidding curves.", "agent");
+              animateDataPacket("path-litellm-llm", "#34D399");
+              pulseNodeLED("node-litellm", "var(--success)");
+              pulseNodeLED("node-ext-llm", "var(--success)");
+            }
+          },
+          {
+            desc: "5. Negotiator executes pricing loop with suppliers.",
+            action: () => {
+              logToTerminal("Demo: Alternating-offer negotiation complete. Saved 14.8% below initial reservation curve.", "success");
+              animateDataPacket("path-supply-setu", "#34D399");
+              pulseNodeLED("node-ext-setu", "var(--success)");
+            }
+          },
+          {
+            desc: "6. Writes verified contract logs into postgres ledger.",
+            action: () => {
+              logToTerminal("Demo: Saving final contract agreement and invoice to Supabase DB.", "info");
+              animateDataPacket("path-supply-postgres", "#34D399");
+              pulseNodeLED("node-db-postgres", "var(--success)");
+            }
+          }
+        ]
+      },
+      gst: {
+        title: "GST Reconciliation & WhatsApp Reminder",
+        steps: [
+          {
+            desc: "1. Ledger schedules GSTR compliance audit.",
+            action: () => {
+              logToTerminal("Audit: Scheduled transaction-level audit triggered.", "info");
+              animateDataPacket("path-ecovest-postgres", "#F59E0B", true);
+              pulseNodeLED("node-db-postgres", "var(--warning)");
+            }
+          },
+          {
+            desc: "2. SupplyAgent queries Setu regulatory portal.",
+            action: () => {
+              logToTerminal("Audit: Requesting GSTR-2B filing statuses for suppliers via Setu.", "info");
+              animateDataPacket("path-supply-setu", "#F59E0B");
+              pulseNodeLED("node-agent-supply", "var(--warning)");
+              pulseNodeLED("node-ext-setu", "var(--warning)");
+            }
+          },
+          {
+            desc: "3. Discrepancy identified in supplier filing.",
+            action: () => {
+              logToTerminal("Audit: DELINQUENT status found. Invoice INV-2026-9041 not declared in GSTR-1. Input Tax Credit locked.", "warn");
+              document.getElementById("path-supply-postgres").classList.add("active-path-danger");
+              document.getElementById("node-agent-supply").classList.add("danger-state");
+              document.querySelector("#node-agent-supply .node-badge").textContent = `Mismatch!`;
+              document.querySelector("#node-agent-supply .node-led").setAttribute('fill', 'var(--danger)');
+            }
+          },
+          {
+            desc: "4. SupplyAgent calls Twilio to trigger WhatsApp warning.",
+            action: () => {
+              logToTerminal("Audit: Sourcing agent fires delinquent supplier warning alert package to Twilio.", "agent");
+              animateDataPacket("path-supply-twilio", "#EF4444");
+              pulseNodeLED("node-ext-twilio", "var(--danger)");
+            }
+          },
+          {
+            desc: "5. Twilio delivers alert & payment check link.",
+            action: () => {
+              logToTerminal("Demo: WhatsApp reminder successfully delivered to Apex Steel Ltd.", "success");
+              setTimeout(() => {
+                document.getElementById("path-supply-postgres").classList.remove("active-path-danger");
+                document.getElementById("node-agent-supply").classList.remove("danger-state");
+                document.querySelector("#node-agent-supply .node-badge").textContent = `Fuzzy Match: 95%`;
+                document.querySelector("#node-agent-supply .node-led").setAttribute('fill', 'var(--success)');
+                logToTerminal("Demo: Callback received. Supplier filed missing invoices. State restored to MATCHED.", "success");
+              }, currentSpeed);
+            }
+          }
+        ]
+      },
+      volt: {
+        title: "VoltSentry Fleet Refinancing",
+        steps: [
+          {
+            desc: "1. ESP32 edge microcontroller captures battery metrics.",
+            action: () => {
+              logToTerminal("IoT: ESP32 telemetry captures smart shunt voltages, currents, and pack temperatures.", "edge");
+              animateDataPacket("path-shunt-esp32", "#34D399");
+              pulseNodeLED("node-edge-shunt", "var(--success)");
+              pulseNodeLED("node-edge-esp32", "var(--success)");
+            }
+          },
+          {
+            desc: "2. Edge streams telemetry parameters via MQTT.",
+            action: () => {
+              logToTerminal("IoT: Streaming telematics packages to TimescaleDB at 20 Hz.", "edge");
+              animateDataPacket("path-esp32-timescale", "#34D399");
+              pulseNodeLED("node-db-timescale", "var(--success)");
+            }
+          },
+          {
+            desc: "3. Fleet agent reads time-series data chunks.",
+            action: () => {
+              logToTerminal("Agent: Spawned VoltSentry Fleet Agent. Pulling latest 10-minute sensor vectors.", "agent");
+              animateDataPacket("path-volt-timescale", "#34D399", true);
+              pulseNodeLED("node-agent-volt", "var(--success)");
+            }
+          },
+          {
+            desc: "4. Runs LSTM models to evaluate State of Health (SoH).",
+            action: () => {
+              logToTerminal("Agent: Ingesting telemetry into LSTM cloud neural network. Prediction: Remaining Useful Life = 2.9 years.", "agent");
+              animateDataPacket("path-litellm-ecovest", "#34D399", true);
+              pulseNodeLED("node-litellm", "var(--success)");
+            }
+          },
+          {
+            desc: "5. Pushes verified battery health to credit registry.",
+            action: () => {
+              logToTerminal("Audit: Battery valuation scorecard signed and pushing to Setu Account Aggregator.", "info");
+              animateDataPacket("path-ecovest-setu", "#34D399");
+              pulseNodeLED("node-ext-setu", "var(--success)");
+            }
+          },
+          {
+            desc: "6. Bank credit adjustments updated successfully.",
+            action: () => {
+              logToTerminal("Success: Bank updates credit guidelines. Pre-approved green subvention discount: 125 bps.", "success");
+              pulseNodeLED("node-ui-dash", "var(--success)");
+            }
+          }
+        ]
+      },
+      cobot: {
+        title: "CobotSight Edge Safety Halt",
+        steps: [
+          {
+            desc: "1. Camera and arrays capture operator coordinates.",
+            action: () => {
+              logToTerminal("Edge: Realsense D435 lens scans dynamic workspace boundaries.", "edge");
+              animateDataPacket("path-sensors-jetson", "#EF4444");
+              pulseNodeLED("node-edge-sensors", "var(--danger)");
+            }
+          },
+          {
+            desc: "2. Jetson Orin Nano YOLO safety loop calculations.",
+            action: () => {
+              logToTerminal("Edge: YOLOv10 safety models process frame... Human body detected at 0.38m.", "edge");
+              pulseNodeLED("node-edge-jetson", "var(--danger)");
+            }
+          },
+          {
+            desc: "3. Signals urgent motor halt to ROS2 controllers.",
+            action: () => {
+              logToTerminal("[E-STOP] Worker proximity hazard (<0.5m). Disabling TB6600 driver pins.", "danger");
+              document.getElementById("node-edge-jetson").classList.add("danger-state");
+              document.querySelector("#node-edge-jetson .node-badge").textContent = `Speed: 0%`;
+              document.querySelector("#node-edge-jetson .node-led").setAttribute('fill', 'var(--danger)');
+              document.querySelector("#node-edge-jetson .node-led").classList.add('pulse');
+            }
+          },
+          {
+            desc: "4. Logs incident records to PostgreSQL for audit logs.",
+            action: () => {
+              logToTerminal("Audit: Collision bypass incident logged to PostgreSQL Ledger database.", "info");
+              animateDataPacket("path-jetson-postgres", "#EF4444");
+              pulseNodeLED("node-db-postgres", "var(--danger)");
+
+              setTimeout(() => {
+                document.getElementById("node-edge-jetson").classList.remove("danger-state");
+                document.querySelector("#node-edge-jetson .node-badge").textContent = `Speed: 100%`;
+                document.querySelector("#node-edge-jetson .node-led").setAttribute('fill', 'var(--success)');
+                document.querySelector("#node-edge-jetson .node-led").classList.remove('pulse');
+                logToTerminal("Edge: Boundary cleared. Re-enabling ROS2 stepper feedrates.", "success");
+              }, currentSpeed * 1.5);
+            }
+          }
+        ]
+      }
+    };
+
+    function selectScenario(scenarioId) {
+      activeScenarioId = scenarioId;
+      currentStepIndex = 0;
+      simSteps = scenarios[scenarioId].steps;
+
+      // Sync select dropdown if opened via palette
+      document.getElementById('sim-scenario-select').value = scenarioId;
+
+      const checklist = document.getElementById('sim-step-checklist');
+      checklist.innerHTML = '';
+      simSteps.forEach((step, idx) => {
+        const item = document.createElement('div');
+        item.className = 'checklist-item';
+        item.id = `checklist-item-${idx}`;
+        item.innerHTML = `
+          <div class="checklist-circle">${idx + 1}</div>
+          <div>${step.desc}</div>
+        `;
+        checklist.appendChild(item);
+      });
+
+      document.getElementById('sim-start-btn').disabled = false;
+      document.getElementById('sim-status-label').textContent = 'READY';
+      document.getElementById('sim-status-label').className = 'text-accent';
+
+      logToTerminal(`Selected scenario: ${scenarios[scenarioId].title}. Ready to simulate.`, 'info');
+      toggleConsoleLedger(true);
+    }
+
+    function triggerScenario(scenarioId) {
+      selectScenario(scenarioId);
+      setTimeout(startActiveSimulation, 400);
+    }
+
+    function startActiveSimulation() {
+      if (!simSteps || simSteps.length === 0) return;
+
+      document.getElementById('sim-start-btn').disabled = true;
+      document.getElementById('sim-stop-btn').disabled = false;
+      document.getElementById('sim-status-label').textContent = 'RUNNING';
+      document.getElementById('sim-status-label').className = 'text-success';
+
+      currentStepIndex = 0;
+      runNextSimulationStep();
+    }
+
+    function runNextSimulationStep() {
+      if (currentStepIndex >= simSteps.length) {
+        stopActiveSimulation();
+        document.getElementById('sim-status-label').textContent = 'COMPLETE';
+        document.getElementById('sim-status-label').className = 'text-success';
+        logToTerminal(`Simulation pipeline [${scenarios[activeScenarioId].title}] completed successfully.`, 'success');
+        return;
+      }
+
+      document.querySelectorAll('.checklist-item').forEach(item => item.classList.remove('active'));
+      const activeItem = document.getElementById(`checklist-item-${currentStepIndex}`);
+      if (activeItem) {
+        activeItem.classList.add('active');
+        activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      simSteps[currentStepIndex].action();
+
+      for (let i = 0; i < currentStepIndex; i++) {
+        const item = document.getElementById(`checklist-item-${i}`);
+        if (item) {
+          item.classList.remove('active');
+          item.classList.add('completed');
+        }
+      }
+
+      currentStepIndex++;
+      simInterval = setTimeout(runNextSimulationStep, currentSpeed);
+    }
+
+    function stopActiveSimulation() {
+      if (simInterval) {
+        clearTimeout(simInterval);
+        simInterval = null;
+      }
+
+      document.getElementById('sim-start-btn').disabled = false;
+      document.getElementById('sim-stop-btn').disabled = true;
+
+      if (document.getElementById('sim-status-label').textContent === 'RUNNING') {
+        document.getElementById('sim-status-label').textContent = 'HALTED';
+        document.getElementById('sim-status-label').className = 'text-danger';
+        logToTerminal('Simulation aborted by operator manual trigger.', 'warn');
+      }
+
+      document.querySelectorAll('.path-connection').forEach(p => {
+        p.classList.remove('active-path');
+        p.classList.remove('active-path-danger');
+      });
+    }
+
+    function triggerNormalBidding() {
+      triggerScenario('bidding');
+    }
+
+    // --- ANIMATE PACKETS ---
+    function animateDataPacket(pathId, color, reverse = false) {
+      const path = document.getElementById(pathId);
+      if (!path) return;
+
+      const connectionClass = color === "var(--danger)" ? "active-path-danger" : "active-path";
+      path.classList.add(connectionClass);
+
+      const svgEl = path.ownerSVGElement;
+      const packet = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+
+      packet.setAttribute("r", "5.5");
+      packet.setAttribute("fill", color);
+      packet.setAttribute("filter", color === "var(--danger)" ? "url(#glow-packet-red)" : "url(#glow-packet-green)");
+      svgEl.appendChild(packet);
+
+      const length = path.getTotalLength();
+      let start = null;
+      const speed = currentSpeed * 0.7;
+
+      function step(timestamp) {
+        if (!start) start = timestamp;
+        const progress = (timestamp - start) / speed;
+
+        if (progress < 1) {
+          const currentLength = reverse ? (1 - progress) * length : progress * length;
+          const point = path.getPointAtLength(currentLength);
+          packet.setAttribute("cx", point.x);
+          packet.setAttribute("cy", point.y);
+          requestAnimationFrame(step);
+        } else {
+          svgEl.removeChild(packet);
+          path.classList.remove(connectionClass);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function pulseNodeLED(nodeId, color) {
+      const nodeLED = document.querySelector(`#${nodeId} .node-led`);
+      if (!nodeLED) return;
+
+      const originalColor = nodeLED.getAttribute('fill');
+      nodeLED.setAttribute('fill', color);
+      nodeLED.setAttribute('r', '7.5');
+      nodeLED.classList.add('pulse');
+
+      setTimeout(() => {
+        nodeLED.setAttribute('fill', originalColor);
+        nodeLED.setAttribute('r', '5');
+        nodeLED.classList.remove('pulse');
+      }, currentSpeed * 0.85);
+    }
+
+    // --- EXPORTS ---
+    function exportSVG() {
+      const svgEl = document.getElementById('architecture-svg');
+      const svgClone = svgEl.cloneNode(true);
+
+      const content = svgClone.querySelector('#svg-content-group');
+      if (content) {
+        content.removeAttribute('transform');
+      }
+
+      // Add XML Namespace for standalone rendering compatibility
+      svgClone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+
+      // Check if light mode is active to embed correct CSS theme variables
+      const isLightMode = document.body.classList.contains('light-mode');
+
+      const themeVars = isLightMode ? `
+        --bg-primary: #F1F5F9;
+        --bg-secondary: #FFFFFF;
+        --border-color: #CBD5E1;
+        --text-primary: #0F766E;
+        --text-secondary: #334155;
+        --accent-color: #0F766E;
+        --accent-bg: rgba(15, 118, 110, 0.08);
+        --danger: #DC2626;
+        --danger-bg: rgba(220, 38, 38, 0.08);
+        --success: #059669;
+      ` : `
+        --bg-primary: #0B132B;
+        --bg-secondary: #1C2541;
+        --border-color: #3A506B;
+        --text-primary: #FFFFFF;
+        --text-secondary: #94A3B8;
+        --accent-color: #34D399;
+        --accent-bg: rgba(52, 211, 153, 0.1);
+        --danger: #EF4444;
+        --danger-bg: rgba(239, 68, 68, 0.1);
+        --success: #10B981;
+      `;
+
+      // Embed Google fonts and theme styling inside the standalone SVG
+      const svgStyle = document.createElementNS("http://www.w3.org/2000/svg", "style");
+      svgStyle.textContent = `
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap');
+        
+        :root {
+          ${themeVars}
+        }
+
+        svg {
+          background-color: var(--bg-primary);
+          font-family: 'Inter', sans-serif;
+        }
+
+        .cluster-box {
+          fill: var(--bg-secondary);
+          fill-opacity: 0.4;
+          stroke: var(--border-color);
+          stroke-width: 1.5;
+          stroke-dasharray: 6 4;
+          rx: 16;
+        }
+
+        .cluster-label {
+          font-family: 'Outfit', sans-serif;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 1px;
+          fill: var(--text-secondary);
+        }
+
+        .path-connection {
+          fill: none;
+          stroke: var(--border-color);
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+
+        .path-connection.active-path {
+          stroke: var(--accent-color);
+          stroke-width: 3.5;
+          stroke-dasharray: 10 5;
+        }
+
+        .path-connection.active-path-danger {
+          stroke: var(--danger);
+          stroke-width: 3.5;
+          stroke-dasharray: 10 5;
+        }
+
+        .interactive-node .node-shape {
+          fill: var(--bg-secondary);
+          stroke: var(--border-color);
+          stroke-width: 1.5;
+          rx: 12;
+        }
+
+        .interactive-node.selected .node-shape {
+          stroke: var(--accent-color);
+          stroke-width: 2.5;
+          fill: var(--accent-bg);
+        }
+
+        .interactive-node.danger-state .node-shape {
+          stroke: var(--danger);
+          fill: var(--danger-bg);
+        }
+
+        .interactive-node .node-title {
+          font-family: 'Outfit', sans-serif;
+          font-size: 13px;
+          font-weight: 600;
+          fill: var(--text-primary);
+        }
+
+        .interactive-node .node-role {
+          font-family: 'Inter', sans-serif;
+          font-size: 10px;
+          fill: var(--text-secondary);
+        }
+
+        .interactive-node .node-badge {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 9px;
+          font-weight: 500;
+          fill: var(--accent-color);
+        }
+
+        .interactive-node.danger-state .node-badge {
+          fill: var(--danger);
+        }
+
+        .node-led {
+          transition: all 0.3s;
+        }
+      `;
+
+      svgClone.insertBefore(svgStyle, svgClone.firstChild);
+
+      const serializer = new XMLSerializer();
+      const svgString = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n' + serializer.serializeToString(svgClone);
+      const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Operionix_architecture_blueprint.svg';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      logToTerminal("Export: Current blueprint successfully saved as styled vector SVG document.", "success");
+    }
+
+    function exportLedger() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(ledgerState, null, 2));
+      const link = document.createElement('a');
+      link.setAttribute("href", dataStr);
+      link.setAttribute("download", "Operionix_state_ledger.json");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      logToTerminal("Export: Mock Ledger databases successfully compiled to JSON.", "success");
+    }
+
+    // --- INITIALIZE BLUEPRINT ---
+    window.onload = () => {
+      logToTerminal("System Boot: Initializing Operionix Operational Mesh Blueprint...", "success");
+      logToTerminal("Telemetry Core: Connecting local MQTT telemetry gateway...", "success");
+      logToTerminal("Agent Swarm: Loading LangGraph state schemas (Llama-3 & Claude proxy channels ready).", "success");
+      logToTerminal("Verification Core: Relational postgres ledger consensus synchronized.", "success");
+
+      // Initialize all nodes callbacks to sync calculations with SVG badges
+      Object.keys(nodeData).forEach(nodeId => {
+        runNodeCallback(nodeId);
+      });
+
+      renderLedgerTables();
+      lucide.createIcons();
+    };
+  </script>
+</body>
+
+</html>

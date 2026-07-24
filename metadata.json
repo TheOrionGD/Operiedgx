@@ -1,0 +1,6 @@
+{
+  "name": "Operionix - Multi-Agent & Edge IoT Platform",
+  "description": "Unified Multi-Agent & Edge IoT platform for MSMEs linking shop-floor operations, EV battery health, worker safety, and GST credit recovery to bank underwriting and ESG credit score.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
