@@ -1,5 +1,5 @@
 /**
- * Operionix — Unified Multi-Agent and Edge IoT Platform
+ * Operiedgx — Unified Multi-Agent and Edge IoT Platform
  * MSME Idea Hackathon 6.0 Presentation Prototype
  * Idea Reference No: 26INC06TN031741
  * Ministry of MSME, Govt. of India | KR-SIIF
@@ -75,7 +75,7 @@ export default function App() {
   };
 
   return (
-    <div id="operionix-app" className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans antialiased selection:bg-cyan-500 selection:text-white">
+    <div id="operiedgx-app" className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans antialiased selection:bg-cyan-500 selection:text-white">
       {/* Navigation Bar */}
       <Navbar
         activeModule={activeModule}
@@ -89,7 +89,7 @@ export default function App() {
       />
 
       {/* Main View Area with Framer Motion Route Animations */}
-      <main id="operionix-main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+      <main id="operiedgx-main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeModule}
@@ -152,10 +152,10 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer id="operionix-footer" className="bg-white border-t border-slate-200 py-4 text-xs text-slate-500 mt-auto">
+      <footer id="operiedgx-footer" className="bg-white border-t border-slate-200 py-4 text-xs text-slate-500 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <div className="flex items-center gap-2">
-            <span className="font-mono font-bold text-slate-900">OPERIONIX</span>
+            <span className="font-mono font-bold text-slate-900">OPERIEDGX</span>
             <span>— Unified Multi-Agent & Edge IoT Platform</span>
           </div>
           <div className="font-mono text-slate-500 text-[11px]">

@@ -4,7 +4,7 @@ export const DEFAULT_MSME_PROFILES: MSMEProfile[] = [
   {
     id: 'msme-001',
     name: 'Sri Laxmi Precision Engineering Works',
-    ownerName: 'Godfrey T R - Operionix',
+    ownerName: 'Godfrey T R - Operiedgx',
     ideaRefNo: '26INC06TN031741 (MSME Hackathon 6.0)',
     sector: 'Auto Components & Metal Fabrication',
     location: 'Coimbatore Industrial Estate, Tamil Nadu',
@@ -43,7 +43,7 @@ export const DEFAULT_MSME_PROFILES: MSMEProfile[] = [
 
 export const INITIAL_IOT_GATEWAY: IoTGatewayTelemetry = {
   gatewayId: 'OPX-2505001',
-  hardwareModel: 'Operionix ESP32 Edge-AI IIoT Controller',
+  hardwareModel: 'Operiedgx ESP32 Edge-AI IIoT Controller',
   ipRating: 'IP65 Rugged Industrial Enclosure',
   status: 'ONLINE',
   firmware: 'v2.4.1-EdgeAI-ESP32CAN',
@@ -91,7 +91,7 @@ export const INITIAL_GST_SUPPLIERS: GSTSupplier[] = [
     conversation: [
       {
         sender: 'AGENT',
-        message: 'Operionix SupplyAgent: Namaste! Invoice INV-2026-9041 (₹1,80,000) GSTR-1 filing is pending. Kindly upload to GST portal.',
+        message: 'Operiedgx SupplyAgent: Namaste! Invoice INV-2026-9041 (₹1,80,000) GSTR-1 filing is pending. Kindly upload to GST portal.',
         time: 'Today 09:15 AM',
       },
       {

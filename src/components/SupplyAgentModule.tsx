@@ -221,7 +221,7 @@ export const SupplyAgentModule: React.FC<SupplyAgentProps> = ({
                   </div>
                   <div className="text-[10px] text-emerald-200 flex items-center gap-1">
                     <Bot className="w-3 h-3 text-emerald-300" />
-                    Operionix Regional Multi-Agent active ({activeSupplier?.preferredLanguage})
+                    Operiedgx Regional Multi-Agent active ({activeSupplier?.preferredLanguage})
                   </div>
                 </div>
               </div>

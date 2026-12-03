@@ -74,7 +74,7 @@ export const BankReportModal: React.FC<BankReportModalProps> = ({
             {/* Header Banner */}
             <div className="text-center border-b border-slate-200 pb-6 print:border-black">
               <div className="text-xs font-mono text-blue-700 font-black tracking-widest uppercase">
-                OPERIONIX UNIFIED MULTI-AGENT & EDGE IOT PLATFORM
+                OPERIEDGX UNIFIED MULTI-AGENT & EDGE IOT PLATFORM
               </div>
               <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 print:text-black">
                 Bank Credit & ESG Underwriting Compliance Certificate
@@ -113,7 +113,7 @@ export const BankReportModal: React.FC<BankReportModalProps> = ({
             {/* 4 Pillars Underwriting Compliance Summary */}
             <div className="space-y-3">
               <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider font-mono border-b border-slate-200 pb-2 print:text-black">
-                Verified Shop-Floor Operational Audit (The 4 Operionix Modules)
+                Verified Shop-Floor Operational Audit (The 4 Operiedgx Modules)
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -170,14 +170,14 @@ export const BankReportModal: React.FC<BankReportModalProps> = ({
                 Standard Rate: {msme.baseInterestRate}% → Subsidized Rate: <span className="text-emerald-700 font-black">{msme.discountedInterestRate}%</span>
               </div>
               <p className="text-xs text-slate-700 max-w-xl mx-auto">
-                Based on verified Operionix IoT gateway telemetry, this MSME is granted a <strong className="text-emerald-800">130 basis point (1.30%) interest rate reduction</strong> under SIDBI MSME Green Subvention & CGTMSE collateral-free guarantee scheme.
+                Based on verified Operiedgx IoT gateway telemetry, this MSME is granted a <strong className="text-emerald-800">130 basis point (1.30%) interest rate reduction</strong> under SIDBI MSME Green Subvention & CGTMSE collateral-free guarantee scheme.
               </p>
             </div>
 
             {/* Footer Signature Block */}
             <div className="pt-6 border-t border-slate-200 flex justify-between items-end text-[11px] font-mono text-slate-500 print:border-black">
               <div>
-                <div>OPERIONIX EDGE IOT GATEWAY #OPX-2505001</div>
+                <div>OPERIEDGX EDGE IOT GATEWAY #OPX-2505001</div>
                 <div>ESP32 Edge-AI Firmware v2.4.1</div>
               </div>
               <div className="text-right">

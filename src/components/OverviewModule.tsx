@@ -485,7 +485,7 @@ export const OverviewModule: React.FC<OverviewProps> = ({
                 <Cpu className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Operionix ESP32 IoT Edge Gateway</h3>
+                <h3 className="text-sm font-bold text-slate-900">Operiedgx ESP32 IoT Edge Gateway</h3>
                 <p className="text-[11px] text-slate-500 font-mono">Shunt Sensor + Vibration + Thermal Feed</p>
               </div>
             </div>
@@ -534,13 +534,13 @@ export const OverviewModule: React.FC<OverviewProps> = ({
           </div>
         </motion.div>
 
-        {/* Right Column: Operionix 4 Core Modules Quick Launch Grid */}
+        {/* Right Column: Operiedgx 4 Core Modules Quick Launch Grid */}
         <motion.div variants={itemVariants} className="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <Zap className="w-4 h-4 text-amber-500" />
-                Operionix Unified Multi-Agent Modules
+                Operiedgx Unified Multi-Agent Modules
               </h3>
               <span className="text-xs text-slate-500 font-mono">Click to test live module</span>
             </div>

@@ -50,7 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header id="operionix-header" className="bg-white/95 backdrop-blur-md border-b border-slate-200/90 text-slate-900 sticky top-0 z-40 shadow-sm transition-all">
+    <header id="operiedgx-header" className="bg-white/95 backdrop-blur-md border-b border-slate-200/90 text-slate-900 sticky top-0 z-40 shadow-sm transition-all">
       {/* Top Govt / Hackathon Banner */}
       <div className="bg-gradient-to-r from-amber-700 via-orange-700 to-amber-800 px-4 py-1.5 text-xs text-white font-medium flex flex-wrap items-center justify-between gap-2 shadow-inner">
         <div className="flex items-center gap-2">
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </motion.div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black tracking-tight text-slate-900 font-mono">OPERIONIX</h1>
+              <h1 className="text-xl font-black tracking-tight text-slate-900 font-mono">OPERIEDGX</h1>
               <span className="text-[10px] bg-cyan-50 text-cyan-700 font-bold px-2.5 py-0.5 rounded-full border border-cyan-200 uppercase tracking-wider">
                 Edge IoT & Multi-Agent
               </span>

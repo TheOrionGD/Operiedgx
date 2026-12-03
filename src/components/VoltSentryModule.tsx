@@ -187,7 +187,7 @@ export const VoltSentryModule: React.FC<VoltSentryProps> = ({
                 <Zap className="w-5 h-5 text-amber-600" />
                 Live Telemetry & Shunt Current Diagnostics ({activeEv.vehicleNo})
               </h3>
-              <p className="text-xs text-slate-500">Operionix Retrofit Shunt + Temperature Sensor Hardware Feed</p>
+              <p className="text-xs text-slate-500">Operiedgx Retrofit Shunt + Temperature Sensor Hardware Feed</p>
             </div>
             <span className="text-xs font-mono bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md border border-emerald-200 font-bold">
               Thermal Runaway Protected

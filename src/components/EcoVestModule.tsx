@@ -209,7 +209,7 @@ export const EcoVestModule: React.FC<EcoVestProps> = ({
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-emerald-600" />
-                Operionix AI ESG Advisor
+                Operiedgx AI ESG Advisor
               </h3>
               <motion.button
                 whileHover={{ scale: 1.02 }}

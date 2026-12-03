@@ -5,7 +5,7 @@
 [![Hackathon](https://img.shields.io/badge/Hackathon-MSME%20Idea%20Hackathon%206.0-BEC2C6?style=for-the-badge&labelColor=2F343F&logo=github)](https://example.com)
 [![Theme](https://img.shields.io/badge/Theme-Industry%204.0%20%26%205.0-BEC2C6?style=for-the-badge&labelColor=2F343F)](https://example.com)
 [![Status](https://img.shields.io/badge/Status-R%26D-BEC2C6?style=for-the-badge&labelColor=2F343F)](https://example.com)
-[![Interactive Blueprint](https://img.shields.io/badge/Interactive-Architecture%20Blueprint-BEC2C6?style=for-the-badge&logo=html5&logoColor=white&labelColor=2F343F)](https://raw.githack.com/TheOrionGD/Operionix/refs/heads/main/index.html)
+[![Interactive Blueprint](https://img.shields.io/badge/Interactive-Architecture%20Blueprint-BEC2C6?style=for-the-badge&logo=html5&logoColor=white&labelColor=2F343F)](https://raw.githack.com/TheOrionGD/Operiedgx/refs/heads/main/index.html)
 [![License](https://img.shields.io/badge/License-MIT-BEC2C6?style=for-the-badge&labelColor=2F343F)](https://opensource.org/licenses/MIT)
 
 ### 🛠️ Technology Stack & Core Ecosystem
@@ -27,9 +27,9 @@
 
 | Field | Details |
 |--------|----------|
-| Team Name | Team Operionix |
+| Team Name | Team Operiedgx |
 | Hackathon Name | MSME Idea Hackathon 6.0 |
-| Project Title | Operionix |
+| Project Title | Operiedgx |
 | Tagline | Unified Autonomous Multi-Agent and Edge IoT Platform for MSME Operations, Sustainability, and Credit Underwriting |
 | Team Motto | Innovate, Build, Impact |
 | Team Members | Godfrey and 5 other team members |
@@ -69,11 +69,11 @@ Addressing this problem is critical because:
 
 # 3. Proposed Solution
 
-**Operionix** is a unified, modular "Agentic and IoT Operating System" designed as a low-cost integration middleware. It connects an MSME's compliance records, supply chain negotiations, vehicle fleet telemetry, and factory floor sorting under a single stateful intelligence layer. Instead of a monolithic, high-cost platform, Operionix is designed as a **decoupled, modular hub** where MSMEs deploy only the services they need, utilizing a unified PostgreSQL/TimescaleDB ledger to feed de-risked underwriting metrics to banking partners:
+**Operiedgx** is a unified, modular "Agentic and IoT Operating System" designed as a low-cost integration middleware. It connects an MSME's compliance records, supply chain negotiations, vehicle fleet telemetry, and factory floor sorting under a single stateful intelligence layer. Instead of a monolithic, high-cost platform, Operiedgx is designed as a **decoupled, modular hub** where MSMEs deploy only the services they need, utilizing a unified PostgreSQL/TimescaleDB ledger to feed de-risked underwriting metrics to banking partners:
 
 1. **EcoVest Subsystem (Green Credit & ESG Auditing):** Evaluates solar installation sizing, MNRE subsidies, and ESG compliance, generating a "Bankable Operational & ESG Audit Report" that integrates with SIDBI green lending guidelines to secure interest subventions.
 2. **SupplyAgent Subsystem (GST & Sourcing Swarm):** Runs stateful LangGraph agents (Negotiator, Auditor, Eco-Logistics) to automate supplier catalog searches, negotiate prices, and match invoices with GSTR-2B records to resolve tax credit locks via automated WhatsApp alerts.
-3. **VoltSentry Subsystem (EV Fleet Battery Diagnostics):** Uses a hybrid telemetry capture method—either a low-cost OBD-II CAN logger OR the **Operionix Retrofit Sensor Board** (an inline shunt-based current, voltage, and temperature sensor for non-CAN battery packs)—combined with cloud-based LSTM networks to estimate battery State of Health (SoH) and Remaining Useful Life (RUL), providing verified bank-grade battery health scorecards.
+3. **VoltSentry Subsystem (EV Fleet Battery Diagnostics):** Uses a hybrid telemetry capture method—either a low-cost OBD-II CAN logger OR the **Operiedgx Retrofit Sensor Board** (an inline shunt-based current, voltage, and temperature sensor for non-CAN battery packs)—combined with cloud-based LSTM networks to estimate battery State of Health (SoH) and Remaining Useful Life (RUL), providing verified bank-grade battery health scorecards.
 4. **CobotSight Subsystem (Human-Safe Vision-Guided Cobotics):** Runs YOLOv10-nano active safety loops on Jetson Orin Nano edge computers. To prevent optical sensor blindness in dusty workshops, it implements a **sensor-fusion fallback** combining an Intel RealSense D435 camera (in a pressurized, air-purged IP65 enclosure) with industrial ultrasonic proximity sensor arrays.
 
 ---
@@ -141,24 +141,24 @@ What makes our solution unique?
 
 ## 5.1 Novelty of the System
 
-Operionix introduces several pioneering architectural and operational breakthroughs that differentiate it from conventional enterprise middleware and industrial IoT platforms:
+Operiedgx introduces several pioneering architectural and operational breakthroughs that differentiate it from conventional enterprise middleware and industrial IoT platforms:
 
 1. **Closed-Loop Cyber-Physical & Financial Fusion:**
-   Traditional systems keep physical automation (IoT, cobots) completely separate from corporate accounting and banking. Operionix establishes a direct, real-time feedback loop. For example, a safety event on the factory floor (detected by CobotSight) or battery telemetry (from VoltSentry) directly influences the MSME's operational integrity score, which dynamically updates their green credit rating and interest subvention margins at participating lenders.
+   Traditional systems keep physical automation (IoT, cobots) completely separate from corporate accounting and banking. Operiedgx establishes a direct, real-time feedback loop. For example, a safety event on the factory floor (detected by CobotSight) or battery telemetry (from VoltSentry) directly influences the MSME's operational integrity score, which dynamically updates their green credit rating and interest subvention margins at participating lenders.
 
 2. **Decoupled Edge-to-Cloud Stateful Orchestration:**
-   Instead of a heavy cloud-only or edge-only system, Operionix uses a hybrid architecture:
+   Instead of a heavy cloud-only or edge-only system, Operiedgx uses a hybrid architecture:
    * **At the Edge:** Ultra-low-latency ESP32-S3 controllers run discrete-time Extended Kalman Filtering (EKF), and Jetson boards run YOLOv10-nano active safety loops.
    * **In the Cloud:** Stateful LangGraph agent swarms analyze long-term patterns, perform fuzzy invoice auditing, and run LSTM networks for predictive battery health forecasting.
    This drastically reduces telemetry cellular bandwidth costs (by 80%) while ensuring microsecond-level local safety actions.
 
 3. **Sub-₹1.5 Lakh Retrofitted Automation Middleware:**
-   Instead of demanding that MSMEs replace legacy machinery and fleet vehicles (which would cost over ₹15 lakhs), Operionix is designed as a **retrofittable middleware**:
+   Instead of demanding that MSMEs replace legacy machinery and fleet vehicles (which would cost over ₹15 lakhs), Operiedgx is designed as a **retrofittable middleware**:
    * **For Fleet Vehicles:** The custom Smart Shunt Retrofit Board captures raw analog voltages and currents from cheap, non-CAN bus batteries.
    * **For Robotic Safety:** Pressurized, air-purged IP65 housings and backup ultrasonic sensors turn standard depth cameras into industrial-grade safety zones.
 
 4. **Consent-Driven Bank Integration via Account Aggregator (AA) Rails:**
-   Rather than locking credit evaluations behind proprietary banking portals, Operionix compiles multi-agent compliance audits, carbon indices, and ESG footprints into a standardized, digitally-signed XML format fully compatible with the **RBI's Account Aggregator (AA) framework**. MSMEs maintain full ownership of their data and can securely consent to share their green credit scorecards with any national lender.
+   Rather than locking credit evaluations behind proprietary banking portals, Operiedgx compiles multi-agent compliance audits, carbon indices, and ESG footprints into a standardized, digitally-signed XML format fully compatible with the **RBI's Account Aggregator (AA) framework**. MSMEs maintain full ownership of their data and can securely consent to share their green credit scorecards with any national lender.
 
 ---
 
@@ -178,7 +178,7 @@ Operionix introduces several pioneering architectural and operational breakthrou
 
 # 7. System Architecture
 
-![Operionix System Architecture](icons/architecture_diagram.png)
+![Operiedgx System Architecture](icons/architecture_diagram.png)
 
 ### Comprehensive System Architecture Blueprint
 ```mermaid
@@ -441,7 +441,7 @@ sequenceDiagram
 
 # 14. Demo Scenario
 
-1. **Operator Command:** An MSME operator opens the Operionix Next.js dashboard and searches for steel tube suppliers.
+1. **Operator Command:** An MSME operator opens the Operiedgx Next.js dashboard and searches for steel tube suppliers.
 2. **Sourcing Agent Negotiations:** The Sourcing Agent finds the cheapest supplier that meets minimum ESG criteria, runs a negotiation loop, and writes a purchase ledger entry.
 3. **Compliance Audit Trigger:** The GST Auditor Agent checks GSTR-2B filings, finds a delinquent record, and automatically fires a friendly WhatsApp alert to the supplier, releasing input tax credits.
 4. **Green Credit Recalculation:** Seeing the clean compliance audit and eco-friendly procurement, the Underwriting Agent updates the company's real-time credit score, resulting in a pre-approved green credit limit upgrade at the regional cooperative bank.
@@ -480,7 +480,7 @@ sequenceDiagram
 
 ### 17.1 Edge Telematics on Low-Cost fleets (No CAN Bus)
 - **Constraint:** Cheap Indian electric loaders and cargo e-rickshaws do not have standard CAN bus systems or OBD-II diagnostics ports.
-- **Mitigation:** Operionix deploys an **inline Smart Shunt Retrofit Kit** containing a shunt resistor (e.g., 100A/75mV), an ADC converter (ADS1115), and a digital temperature sensor array (DS18B20) wired to the ESP32-S3 host. This allows direct analog tracking of voltage drops, current throughput, and cell pack temperatures, calculating State of Health (SoH) and State of Charge (SoC) independently of vehicle controller data.
+- **Mitigation:** Operiedgx deploys an **inline Smart Shunt Retrofit Kit** containing a shunt resistor (e.g., 100A/75mV), an ADC converter (ADS1115), and a digital temperature sensor array (DS18B20) wired to the ESP32-S3 host. This allows direct analog tracking of voltage drops, current throughput, and cell pack temperatures, calculating State of Health (SoH) and State of Charge (SoC) independently of vehicle controller data.
 
 ### 17.2 Dust & Thermal Optical Proximity Failures
 - **Constraint:** Small foundry and metal forging plants have extreme dust, airborne oil, and heat that cloud camera lenses, causing optical safety loops to shut down machines or fail entirely.
@@ -490,13 +490,13 @@ sequenceDiagram
 
 ### 17.3 Financial Underwriting Disruption
 - **Constraint:** Cooperative and public sector banks have zero incentive or technical capacity to automatically adjust lending thresholds based on API callbacks from third-party software, fearing audit defaults.
-- **Mitigation:** Instead of direct API control, Operionix compiles operational telemetry, GST compliance logs, and ESG parameters into a **verifiable, signed PDF Report** and an XML metadata package. This package is aligned with the RBI's **Account Aggregator (AA) framework**, which banks already use to ingest verified client profiles. MSMEs submit this report directly to get fast-tracked for pre-configured green credit schemes.
+- **Mitigation:** Instead of direct API control, Operiedgx compiles operational telemetry, GST compliance logs, and ESG parameters into a **verifiable, signed PDF Report** and an XML metadata package. This package is aligned with the RBI's **Account Aggregator (AA) framework**, which banks already use to ingest verified client profiles. MSMEs submit this report directly to get fast-tracked for pre-configured green credit schemes.
 
 ---
 
 # 18. Alignment with Indian Government Schemes
 
-Operionix is designed to align with current Indian policies to maximize adoption subsidies and bank acceptance:
+Operiedgx is designed to align with current Indian policies to maximize adoption subsidies and bank acceptance:
 
 - **SIDBI Green Finance Schemes:** The ESG scorecards generated by the EcoVest subsystem directly map to SIDBI’s credit criteria for solar installations and energy-efficient upgrades, helping MSMEs secure loans with interest rate subventions (up to 1.5% discount).
 - **PM-KUSUM Scheme:** Simplifies solar power adoption process by automatically calculating crop land/factory rooftop solar capacity and pre-filling Component-A/Component-C application documents for MNRE approval.
@@ -572,7 +572,7 @@ The CobotSight edge workstation relies on low-latency compute and depth imaging 
 <details>
 <summary><b>💾 Click to expand Appendix C: Integrated Unified Database Schema</b></summary>
 
-Operionix utilizes a unified relational and time-series database design to log real-time operational events alongside long-term financial profiles.
+Operiedgx utilizes a unified relational and time-series database design to log real-time operational events alongside long-term financial profiles.
 
 ```sql
 -- PostgreSQL Relational Tables (SaaS / ERP Ledger Core)
@@ -641,7 +641,7 @@ CREATE TABLE regulatory_policies (
 
 *   **Modular SaaS Licensing:** A pay-as-you-grow model. MSMEs can start with the free software module (GST audits) and add hardware modules (VoltSentry OBD links, CobotSight kits) as operational requirements expand.
 *   **Cooperative Bank SaaS Integrations:** Subscriptions sold directly to regional cooperative and rural banks, who distribute the platform to their MSME clients to reduce credit defaults and de-risk portfolios.
-*   **Certified Partner Network:** Local automation technicians trained as certified Operionix system integrators, providing localized physical assembly and calibration services to MSMEs across industrial hubs.
+*   **Certified Partner Network:** Local automation technicians trained as certified Operiedgx system integrators, providing localized physical assembly and calibration services to MSMEs across industrial hubs.
 
 </details>
 

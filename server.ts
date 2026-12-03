@@ -53,7 +53,7 @@ app.post("/api/ai/esg-recommendations", async (req, res) => {
     }
 
     const { factoryMetrics } = req.body;
-    const prompt = `You are the Operionix EcoVest AI Advisor. Analyze these MSME factory shop-floor metrics and provide 3 concrete, high-impact recommendations to increase the ESG Score and unlock subsidised bank credit (under SIDBI and PM-KUSUM schemes):
+    const prompt = `You are the Operiedgx EcoVest AI Advisor. Analyze these MSME factory shop-floor metrics and provide 3 concrete, high-impact recommendations to increase the ESG Score and unlock subsidised bank credit (under SIDBI and PM-KUSUM schemes):
     - Power Source: ${factoryMetrics?.solarPercent || 35}% Solar, ${100 - (factoryMetrics?.solarPercent || 35)}% Grid
     - Energy Efficiency Index: ${factoryMetrics?.energyEfficiency || 82}/100
     - Safety Incidents: ${factoryMetrics?.safetyIncidents || 0} in last 90 days
@@ -99,7 +99,7 @@ app.post("/api/ai/supplier-chase", async (req, res) => {
       const fallbackMsgs: Record<string, string> = {
         Tamil: `வணக்கம் ${supplierName}, ${invoiceNumber} இன்வாய்ஸ் தொகையான ₹${amount} GSTR-1 தாக்கல் இன்னும் நிலுவையில் உள்ளது. தயவுசெய்து எங்களது உள்ளீட்டு வரி வரவை (ITC) பெற தாக்கல் செய்யவும். நன்றி!`,
         Hindi: `नमस्ते ${supplierName}, चालान ${invoiceNumber} राशि ₹${amount} का GSTR-1 फाइलिंग लंबित है। कृपया हमारी ITC क्रेडिट जारी करने के लिए इसे जल्द फाइल करें। धन्यवाद!`,
-        English: `Dear ${supplierName}, GSTR-1 filing for invoice ${invoiceNumber} (₹${amount}) has been pending for ${daysOverdue} days. Kindly upload to GST portal to unlock our Input Tax Credit. Thank you! - Operionix SupplyAgent`
+        English: `Dear ${supplierName}, GSTR-1 filing for invoice ${invoiceNumber} (₹${amount}) has been pending for ${daysOverdue} days. Kindly upload to GST portal to unlock our Input Tax Credit. Thank you! - Operiedgx SupplyAgent`
       };
       return res.json({
         whatsappMessage: fallbackMsgs[language] || fallbackMsgs["English"],
@@ -108,7 +108,7 @@ app.post("/api/ai/supplier-chase", async (req, res) => {
       });
     }
 
-    const prompt = `You are Operionix SupplyAgent, an automated GST working-capital recovery multi-agent system for Indian MSMEs.
+    const prompt = `You are Operiedgx SupplyAgent, an automated GST working-capital recovery multi-agent system for Indian MSMEs.
     Draft a polite yet firm WhatsApp message to supplier "${supplierName}" requesting urgent GSTR-1 filing for pending invoice #${invoiceNumber} (Amount: ₹${amount}, Overdue: ${daysOverdue} days).
     Language requested: ${language || "English"}. Tone: ${tone || "Professional & Cooperative"}.
     Include GST tax credit context so they understand why their filing unlocks our Input Tax Credit (ITC).
@@ -199,7 +199,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Operionix server running on http://0.0.0.0:${PORT}`);
+    console.log(`Operiedgx server running on http://0.0.0.0:${PORT}`);
   });
 }
 
